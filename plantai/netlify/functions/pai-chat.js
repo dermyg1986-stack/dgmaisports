@@ -96,14 +96,14 @@ exports.handler = async (event) => {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model, max_tokens: 450, system: SYSTEM, messages: buildMessages(history, q) }),
+        body: JSON.stringify({ model, max_tokens: 800, system: SYSTEM, messages: buildMessages(history, q) }),
       });
       data = await r.json();
       if (r.ok) break;
       if (r.status !== 404 && !(r.status === 400 && /model/i.test(data?.error?.message || ''))) break; // only fall back on unknown model
     }
     let answer = (data?.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
-    if (data?.stop_reason === 'max_tokens') answer = answer.replace(/[^.!?]*$/, '').trim(); // never end mid-sentence
+    if (data?.stop_reason === 'max_tokens') { const m = [...answer.matchAll(/[.!?](?=\s)/g)].pop(); if (m) answer = answer.slice(0, m.index + 1).trim(); } // never end mid-sentence (and never split a URL)
     if (!answer) answer = 'I couldn\'t get an answer right now. Email paibusiness@outlook.com or start the 7-day free trial.';
     console.log('pai-chat', JSON.stringify({ q: q.slice(0, 300), a: answer.slice(0, 600), model: data?.model, stop: data?.stop_reason }));
     return { statusCode: 200, headers: CORS, body: JSON.stringify({ answer }) };
