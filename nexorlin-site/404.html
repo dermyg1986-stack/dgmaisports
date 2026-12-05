@@ -20,9 +20,28 @@
 .cookie-decline:hover{color:#fff;border-color:#7a9ab5}
 @media(max-width:600px){}
 #cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#0d1a28;border-top:2px solid #1677ff;padding:16px 24px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 -4px 24px rgba(0,0,0,.5);pointer-events:auto}#cookie-banner.show{display:flex}#cookie-banner p{flex:1;min-width:200px;font-size:.84rem;color:#7a9ab5;margin:0}#cookie-banner p a{color:#6eb3ff;text-decoration:underline}.cookie-btns{display:flex;gap:10px;flex-shrink:0}.cookie-accept{background:linear-gradient(135deg,#1677ff,#0f4bb7);color:#fff;border:none;touch-action:manipulation;-webkit-appearance:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}.cookie-decline{background:transparent;color:#7a9ab5;touch-action:manipulation;-webkit-appearance:none;border:1px solid #2a4060;padding:12px 18px;border-radius:8px;font-size:.88rem;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}.cookie-decline:hover{color:#fff;border-color:#7a9ab5}@media(max-width:600px){#cookie-banner.show{flex-direction:column;align-items:flex-start}.cookie-btns{width:100%;display:flex}.cookie-accept,.cookie-decline{flex:1;text-align:center;padding:14px}}html{-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}a.btn{touch-action:manipulation;-webkit-appearance:none}input,button,select,textarea{font-size:16px}</style>
+<style id="nx-upgrade">
+.eq-wrap{background:#fff;border:1px solid #dfe5ea;border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(14,23,32,.06)}
+.eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.eq-wrap label{display:block;font-size:.8rem;font-weight:700;color:#0e1720;margin-bottom:6px}
+.eq-wrap input,.eq-wrap select,.eq-wrap textarea{width:100%;border:1px solid #dfe5ea;border-radius:9px;padding:12px 14px;font:inherit;font-size:16px;color:#0e1720;background:#fff;box-sizing:border-box}
+.eq-wrap textarea{min-height:110px;resize:vertical}
+.eq-wrap input:focus,.eq-wrap select:focus,.eq-wrap textarea:focus{outline:2px solid #1677ff;outline-offset:1px}
+.eq-full{grid-column:1/-1}
+.eq-btn{width:100%;background:linear-gradient(135deg,#1677ff,#0f4bb7);color:#fff;border:0;border-radius:10px;padding:15px;font-weight:800;font-size:1.02rem;cursor:pointer}
+.eq-note{font-size:.8rem;color:#63727e;margin:10px 0 0;text-align:center}
+.eq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kf{background:#eef5ff;border:1px solid #cfe1ff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.kf dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;font-size:.92rem}
+.kf dt{font-weight:700;color:#0e1720}.kf dd{margin:0;color:#33424f}
+.ft-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:14px 0 0;margin-top:14px;border-top:1px solid #e6ebef;font-size:.84rem}
+.ft-links a{color:#4a5a67;text-decoration:none}.ft-links a:hover{color:#1069f0;text-decoration:underline}
+.mcta{display:none}
+@media(max-width:760px){.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;justify-content:center;align-items:center;gap:8px;background:linear-gradient(135deg,#1677ff,#0f4bb7);color:#fff;font-weight:800;font-size:.98rem;text-decoration:none;padding:15px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,opacity .25s}.mcta.hide{transform:translateY(140%);opacity:0;pointer-events:none}body{padding-bottom:76px}}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="wrap">
+<div class="wrap" id="main-content">
 <div class="mark"></div>
 <h1>404</h1>
 <p class="lead">That page doesn't exist or has moved. Let's get you back on track.</p>
@@ -30,28 +49,18 @@
 <small>www.nexorlin.com</small>
 </div>
 
-
-
-
-
-<div id="cbar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#0d1a28;border-top:2px solid #1677ff;padding:16px 20px;padding-bottom:max(16px,calc(16px + env(safe-area-inset-bottom)));align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 -4px 20px rgba(0,0,0,.5);font-family:system-ui,Arial,sans-serif" role="region" aria-label="Cookie notice">
-<p style="flex:1;min-width:200px;font-size:14px;color:#8aa0b5;margin:0;line-height:1.5">We use cookies to improve your experience. <a href="/#terms" style="color:#6eb3ff">Learn more</a></p>
-<div style="display:flex;gap:10px;flex-shrink:0">
-<button id="cbar-ok" style="background:linear-gradient(135deg,#1677ff,#0f4bb7);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;min-height:44px">Accept</button>
-<button id="cbar-no" style="background:transparent;color:#8aa0b5;border:1.5px solid #2a4060;padding:12px 18px;border-radius:8px;font-size:14px;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;min-height:44px">Decline</button>
-</div>
-</div>
 <script>
 (function(){
-  var b=document.getElementById('cbar');
-  if(!b)return;
-  var ok=document.getElementById('cbar-ok');
-  var no=document.getElementById('cbar-no');
-  var hide=function(){b.style.display='none';try{localStorage.setItem('ck','1')}catch(e){}};
-  try{if(localStorage.getItem('ck'))return}catch(e){}
-  b.style.display='flex';
-  if(ok)ok.addEventListener('click',hide);
-  if(no)no.addEventListener('click',hide);
+var K='nx_src';
+try{if(!sessionStorage.getItem(K)){var q=new URLSearchParams(location.search),u=[];['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(function(k){if(q.get(k))u.push(k+'='+q.get(k));});sessionStorage.setItem(K,JSON.stringify({l:location.pathname+location.search,r:document.referrer||'direct',u:u.join('&')}));}}catch(e){}
+function fill(f){try{var s=JSON.parse(sessionStorage.getItem(K)||'{}');if(f.landing_page)f.landing_page.value=s.l||location.pathname;if(f.referrer)f.referrer.value=s.r||'';if(f.utm)f.utm.value=s.u||'';if(f.page)f.page.value=location.pathname;}catch(e){}}
+document.querySelectorAll('form[name="contact"]').forEach(function(f){fill(f);f.addEventListener('submit',function(){fill(f);try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',package:f.package?f.package.value:''});}catch(e){}});});
+function pick(v){document.querySelectorAll('form[name="contact"] select[name="package"]').forEach(function(s){for(var i=0;i<s.options.length;i++){if(s.options[i].value===v){s.selectedIndex=i;}}});}
+document.querySelectorAll('[data-pkg]').forEach(function(a){a.addEventListener('click',function(){pick(a.getAttribute('data-pkg'));});});
+try{var p=new URLSearchParams(location.search).get('package');if(p)pick(p);}catch(e){}
+var m=document.querySelector('.mcta'),t=document.querySelector('form[name="contact"]');
+if(m){var fv=false,u=function(){m.classList.toggle('hide',fv||window.scrollY<520);};u();window.addEventListener('scroll',u,{passive:true});
+if(t&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){fv=x.isIntersecting;u();});},{threshold:0}).observe(t);}}
 })();
 </script>
 </body>
