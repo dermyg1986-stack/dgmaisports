@@ -43,8 +43,7 @@
 <meta name="target" content="plant hire, quarrying, demolition, earthworks, groundworks, craneage">
 
 <link rel="alternate" hreflang="en-gb" href="https://www.plantai.uk/">
-<link rel="alternate" hreflang="en-ie" href="https://www.plantai.uk/">
-<link rel="alternate" hreflang="en" href="https://www.plantai.uk/">
+<link rel="alternate" hreflang="en-ie" href="https://www.plantai.uk/ireland">
 <link rel="alternate" hreflang="x-default" href="https://www.plantai.uk/">
 
 
@@ -92,361 +91,615 @@
 ═══════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.plantai.uk/#software",
+   "name": "PAI — Plant Advanced Intelligence",
+   "alternateName": "PAI Plant & Machinery Management Software",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Plant & Machinery Management Software",
+   "operatingSystem": "Web browser (works on phones, tablets and computers)",
+   "url": "https://www.plantai.uk/",
+   "inLanguage": "en-GB",
+   "description": "Plant and machinery management software for the United Kingdom and Republic of Ireland. Shows every machine's costs and earnings each month, prices jobs with AI from the operator's own rates — the commercial office a plant business doesn't have.",
+   "softwareVersion": "1.0",
+   "datePublished": "2026-10-01",
+   "provider": {
+    "@id": "https://www.plantai.uk/#org"
+   },
+   "offers": [
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://www.plantai.uk/#software",
-      "name": "PAI — Plant Advanced Intelligence",
-      "alternateName": "PAI Plant & Machinery Management Software",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Plant & Machinery Management Software",
-      "operatingSystem": "Web browser, iOS, Android",
-      "url": "https://www.plantai.uk/",
-      "inLanguage": "en-GB",
-      "description": "Plant and machinery management software for the United Kingdom and Republic of Ireland. Shows every machine's costs and earnings each month, prices jobs with AI from the operator's own rates — the commercial office a plant business doesn't have.",
-      "softwareVersion": "1.0",
-      "datePublished": "2026-10-01",
-      "provider": { "@id": "https://www.plantai.uk/#org" },
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "GBP",
-        "lowPrice": "29",
-        "highPrice": "599",
-        "offerCount": "7",
-        "availability": "https://schema.org/InStock",
-        "eligibleRegion": [
-          {"@type":"Country","name":"United Kingdom"},
-          {"@type":"Country","name":"Ireland"}
-        ],
-        "offers": [
-          {"@type":"Offer","name":"Records Only","price":"29","priceCurrency":"GBP","description":"Unlimited machines. Full commercial ledger, P&L per machine, wage records and invoices. No AI assistant.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Solo","price":"45","priceCurrency":"GBP","description":"Unlimited machines. 75 AI credits per month. For owner-operators and sole traders.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Starter","price":"59","priceCurrency":"GBP","description":"Unlimited machines. 150 AI credits per month. The full PAI system.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Growth","price":"99","priceCurrency":"GBP","description":"Unlimited machines. 300 AI credits per month. The full PAI system.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Professional","price":"199","priceCurrency":"GBP","description":"Unlimited machines. 600 AI credits per month. The full PAI system.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Business","price":"349","priceCurrency":"GBP","description":"Unlimited machines. 1,500 AI credits per month. The full PAI system.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"},
-          {"@type":"Offer","name":"Enterprise","price":"599","priceCurrency":"GBP","description":"Unlimited machines. 5,000 AI credits per month. The full PAI system.","availability":"https://schema.org/InStock","url":"https://www.plantai.uk/#pricing"}
-        ]
+     "@type": "AggregateOffer",
+     "priceCurrency": "GBP",
+     "lowPrice": "29",
+     "highPrice": "599",
+     "offerCount": "7",
+     "availability": "https://schema.org/InStock",
+     "eligibleRegion": {
+      "@type": "Country",
+      "name": "United Kingdom"
+     },
+     "offers": [
+      {
+       "@type": "Offer",
+       "name": "Records Only",
+       "price": "29",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. Full commercial ledger, P&L per machine, wage records and invoices. No AI assistant.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
       },
-      "slogan": "Plant hire management software for UK & Ireland — machine costing, job pricing and invoicing in one platform.",
-      "featureList": [
-        "Fleet transfer in about 10 minutes: upload an Excel, CSV, PDF or photo of your fleet list and check it before saving",
-        "Earthworks takeoff: cut and fill from areas and depths or a grid of levels, with tonnes, wagon loads, days and a priced quote",
-        "Hire diary with utilisation, money owed with payment reminders, LOLER and insurance alerts, company chat with usernames and login history",
-        "PAI Pulse: profit per engine hour for every machine from uploaded hours reports (CSV or PDF), idle diesel cost and anonymous peer benchmarking",
-        "Profit and loss calculated per machine, every month",
-        "Generous fleet sizes per plan at a flat monthly price",
-        "AI job pricing using your own rate book and cost records",
-        "Plant register with depreciation, finance and insurance tracking",
-        "Fuel, operator, finance and maintenance cost records per machine",
-        "Rate book covering 1T micro excavator to 100T quarry class, plus mobile, crawler and tower cranes",
-        "Wage and cost records",
-        "Sales ledger with VAT and branded invoice PDF export",
-        "Maintenance log with service scheduling and downtime tracking",
-        "Net Zero tracker using DEFRA 2024 emission factors",
-        "Quarry and demolition contract management with weighbridge tickets",
-        "Job pricing including muck shift, contract crushing, craneage and heavy haulage plant movements",
-        "Cross-device sync between desktop, tablet and mobile"
-      ],
-      "areaServed": [
-        {"@type":"Country","name":"United Kingdom","alternateName":"GB"},
-        {"@type":"Country","name":"Ireland","alternateName":"IE"}
-      ],
-      "audience": {
-        "@type": "BusinessAudience",
-        "audienceType": "Plant hire companies, quarry operators, demolition contractors, crane hire companies, groundworks and earthworks businesses, muck shifting contractors"
+      {
+       "@type": "Offer",
+       "name": "Solo",
+       "price": "45",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 75 AI credits per month. For owner-operators and sole traders.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
       },
-      "screenshot": "https://www.plantai.uk/og-image.jpg",
-      "softwareHelp": "https://www.plantai.uk/#faq",
-      "isAccessibleForFree": false,
-      "hasPart": {
-        "@type": "TrialProduct",
-        "name": "7-day free trial",
-        "description": "Full access for 7 days. No charge for 7 days. Cancel any time."
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.plantai.uk/#org",
-      "name": "Plant Advanced Intelligence",
-      "alternateName": "PAI",
-      "url": "https://www.plantai.uk/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.plantai.uk/assets/pai-logo.png",
-        "width": "512",
-        "height": "512"
+      {
+       "@type": "Offer",
+       "name": "Starter",
+       "price": "59",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 150 AI credits per month. The full PAI system.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
       },
-      "image": "https://www.plantai.uk/og-image.jpg",
-      "email": "paibusiness@outlook.com",
-      "telephone": "+442843729490",
-      "description": "Commercial ledger and AI job pricing software for plant hire, quarrying and demolition businesses across the UK and Ireland.",
-      "foundingDate": "2026",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "111 Church View, Castlewellan",
-        "addressLocality": "Castlewellan",
-        "postalCode": "BT31 9FY",
-        "addressRegion": "Northern Ireland",
-        "addressCountry": "GB"
+      {
+       "@type": "Offer",
+       "name": "Growth",
+       "price": "99",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 300 AI credits per month. The full PAI system.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
       },
-      "areaServed": [
-        {"@type":"Country","name":"United Kingdom"},
-        {"@type":"Country","name":"Ireland"}
-      ],
-      "knowsAbout": [
-        "Plant hire commercial management",
-        "Quarry cost control",
-        "Demolition contract pricing",
-        "Crane hire, CPA and contract lift pricing",
-        "Muck shift and earthworks pricing"
-      ],
-      "sameAs": [
-        "https://www.instagram.com/plantadvancedint/",
-        "https://www.facebook.com/profile.php?id=61595324319740",
-        "https://www.tiktok.com/@plant.advanced.int",
-        "https://www.youtube.com/@plantadvancedintelligence"
-      ],
-      "contactPoint": [{
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "telephone": "'+PHONE+'",
-        "email": "paibusiness@outlook.com",
-        "availableLanguage": ["en-GB","en-IE"],
-        "areaServed": ["GB","IE"]
-      },{
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "telephone": "'+PHONE+'",
-        "email": "paibusiness@outlook.com",
-        "availableLanguage": ["en-GB","en-IE"],
-        "areaServed": ["GB","IE"]
-      }]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.plantai.uk/#website",
-      "url": "https://www.plantai.uk/",
-      "name": "PAI — Plant Advanced Intelligence",
-      "description": "Commercial ledger and AI job pricing for plant hire, quarrying and demolition in the UK and Ireland.",
-      "publisher": { "@id": "https://www.plantai.uk/#org" },
-      "inLanguage": "en-GB"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.plantai.uk/#webpage",
-      "url": "https://www.plantai.uk/",
-      "name": "Plant Hire Software UK & Ireland | P&L Per Machine | PAI",
-      "isPartOf": { "@id": "https://www.plantai.uk/#website" },
-      "about": { "@id": "https://www.plantai.uk/#software" },
-      "primaryImageOfPage": "https://www.plantai.uk/og-image.jpg",
-      "inLanguage": "en-GB",
-      "datePublished": "2026-10-01",
-      "dateModified": "2026-10-22",
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": ["h1", ".hero-sub", ".hero-desc"]
+      {
+       "@type": "Offer",
+       "name": "Professional",
+       "price": "199",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 600 AI credits per month. The full PAI system.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Business",
+       "price": "349",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 1,500 AI credits per month. The full PAI system.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Enterprise",
+       "price": "599",
+       "priceCurrency": "GBP",
+       "description": "Unlimited machines. 5,000 AI credits per month. The full PAI system.",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/#pricing"
       }
+     ]
     },
     {
-      "@type": "Service",
-      "@id": "https://www.plantai.uk/#service",
-      "serviceType": "Plant hire commercial management software",
-      "provider": { "@id": "https://www.plantai.uk/#org" },
-      "areaServed": [
-        {"@type":"Country","name":"United Kingdom"},
-        {"@type":"Country","name":"Ireland"}
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "PAI subscription plans",
-        "itemListElement": [
-          {"@type":"OfferCatalog","name":"Records Only — £29/month"},
-          {"@type":"OfferCatalog","name":"Solo — £45/month"},
-          {"@type":"OfferCatalog","name":"Starter — £59/month"},
-          {"@type":"OfferCatalog","name":"Growth — £99/month"},
-          {"@type":"OfferCatalog","name":"Professional — £199/month"},
-          {"@type":"OfferCatalog","name":"Business — £349/month"},
-          {"@type":"OfferCatalog","name":"Enterprise — £599/month"}
-        ]
+     "@type": "AggregateOffer",
+     "priceCurrency": "EUR",
+     "lowPrice": "34",
+     "highPrice": "699",
+     "offerCount": "7",
+     "availability": "https://schema.org/InStock",
+     "eligibleRegion": {
+      "@type": "Country",
+      "name": "Ireland"
+     },
+     "offers": [
+      {
+       "@type": "Offer",
+       "name": "Records Only",
+       "price": "34",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Solo",
+       "price": "53",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Starter",
+       "price": "69",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Growth",
+       "price": "116",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Professional",
+       "price": "233",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Business",
+       "price": "409",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
+      },
+      {
+       "@type": "Offer",
+       "name": "Enterprise",
+       "price": "699",
+       "priceCurrency": "EUR",
+       "availability": "https://schema.org/InStock",
+       "url": "https://www.plantai.uk/ireland#pricing"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.plantai.uk/#faqpage",
-      "mainEntity": [
-        {"@type": "Question", "name": "Can PAI do an earthworks takeoff?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Earthworks Takeoff in the dashboard lets you measure a job by hand: enter each area with its length, width and depth (topsoil strip, reduced level dig, trenches, fill), or paste a grid of existing and proposed levels from your surveyor or GPS. PAI works out cut and fill, tonnes, wagon loads, days on site and how many wagons you need, then prices it from your own rates (excavator, haulage per load, tip per tonne, fill delivered, plant moves and margin) and saves it as a quote. It works on every plan with no AI credits used."}},
-        {"@type": "Question", "name": "Does PAI work with Xero or Sage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On any plan you can connect your own Xero or Sage Accounting account in a click. You sign in to Xero or Sage and approve PAI; we never see your password. New invoices are sent across automatically (as drafts in Xero, for you or your accountant to approve), and when an invoice is paid there, PAI marks it paid and Money owed updates. Only invoices, customers and payment status are shared, and you can disconnect at any time."}},
-        {
-          "@type": "Question",
-          "name": "What does PAI actually do?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PAI is a commercial ledger for plant hire, quarrying, demolition and earthworks businesses. You enter your machine costs — fuel, operator, finance, maintenance — and your hire income or job earnings. PAI calculates the operating profit per machine, per month. The AI assistant prices jobs using your own rate book and cost records, not national averages."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does PAI work for Republic of Ireland businesses?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. PAI is built for both UK and Republic of Ireland plant hire, quarrying, demolition and muck shifting businesses."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the 7-day free trial work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You set up a Stripe card subscription when you sign up, but nothing is charged for the first 7 days. During the trial you have full access. If you do not cancel before day 7, the first month is then billed. Cancel any time during the trial and you pay nothing. There is no minimum term after that."
-          }
-        },
-        
-        {
-          "@type": "Question",
-          "name": "What machine types does the rate book cover?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Excavators from 1 tonne micro to 100 tonne quarry class, CAT D3 to D11 dozers, loading shovels, articulated and rigid dump trucks, jaw crushers, cone crushers, VSI crushers, trommels and screeners, HGV tippers in 6-wheel, 8-wheel and articulated, plus mobile cranes from 20t to the largest 1000t+ heavy-lift classes, crawler cranes, tower cranes and lorry loaders. Rates are shown daily, weekly, operated and bare hire."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I upgrade or downgrade my plan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. You can change plan at any time from within the platform. Changes take effect at your next billing date. There is no penalty for changing plan, and AI credit top-ups can be bought separately at any time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will my data be there if I switch from desktop to my phone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Your records sync automatically across desktop, tablet and mobile. Sign in on any device and your machines, costs, wage records and job records are there. Each account's data is encrypted and private — no other account can see it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does plant hire software cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PAI starts at £29 per month plus VAT for the Records Only plan — the full commercial ledger, P&L per machine, wage records and invoicing without the AI assistant. Plans with AI job pricing start at £45 per month plus VAT. Every plan includes a 7-day free trial, nothing charged for 7 days, cancel any time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I work out if a machine is making money?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Take what the machine earned that month — hire income or its share of job revenue — and subtract everything it cost: fuel, operator wages, finance or HP payment, maintenance and insurance. What is left is that machine's operating profit. Most plant hire businesses only do this across the whole company, which hides the machines running at a loss. PAI calculates it per machine, every month, from your own cost records."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much should I charge for muck away per cubic metre?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There is no single figure — it depends on haulage distance, the tip cost for the waste classification, and what your own machine and wagon cost to run. PAI works it out from your own figures, applies the bulk factor and gives a price per load and per cubic metre for your business."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is a fair day rate for a 20 tonne excavator in the UK?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The right rate is the one that covers what that machine costs you to run — finance, fuel, operator and maintenance — plus margin. PAI holds a rate book from 1 tonne micro excavators to 100 tonne quarry class and prices operated, self-drive and weekly rates from your own figures."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does PAI replace Xero or QuickBooks?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No, and it is not meant to. Accounting packages like Xero and QuickBooks give you the whole-company financial picture. PAI works alongside them at machine level — showing which machines are earning, which are costing you, and what the next job should be priced at, from your own figures. Most users run both."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use PAI for crane hire and lifting?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The rate book covers mobile cranes from 20 tonne city cranes to the largest 1000t+ heavy-lift classes, plus crawler cranes, tower cranes, spider cranes and lorry loaders. The AI assistant knows the difference between CPA contract plant hire and a contract lift, and flags mobilisation, counterweight transport, rigging time, the Appointed Person, slingers, lifting gear and ground mats."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How quickly can I get my existing fleet into PAI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Most fleets are in within about 10 minutes. Upload the fleet list you already have, such as an Excel or CSV file, a PDF asset register, an insurance schedule or a photo of a written list. PAI reads it and shows every machine for you to check before anything is saved. Small fleets can add machines one at a time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What file sizes can I upload?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PDF up to 4MB (about 100 pages), Excel up to 4MB, CSV up to 2MB and photos up to 20MB, which are reduced automatically. You can upload up to 10 files at once, with about 500 rows per file. Each file read by the AI uses 1 AI credit. On the Records plan, CSV and Excel fleet lists are read without AI."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can PAI show which machines are sitting idle in the yard?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The hire diary shows which machine is on which site and works out utilisation for every machine. Pulse adds profit per engine hour and the cost of idle running, so you can see quickly which machines to re-price, move or sell."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can my whole team use PAI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Everyone signs in with your company login and picks their own username, with an optional PIN. Company chat keeps the office, yard and site in one conversation. From site you can send photos and PDFs, such as breakdowns, dockets, timesheets and tip tickets, straight to the office. Login history shows who signed in and when. Company chat is free on every plan."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.plantai.uk/#breadcrumb",
-      "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"https://www.plantai.uk/"},
-        {"@type":"ListItem","position":2,"name":"Platform","item":"https://www.plantai.uk/#modules"},
-        {"@type":"ListItem","position":3,"name":"How it works","item":"https://www.plantai.uk/#how-it-works"},
-        {"@type":"ListItem","position":4,"name":"Pricing","item":"https://www.plantai.uk/#pricing"},
-        {"@type":"ListItem","position":5,"name":"FAQ","item":"https://www.plantai.uk/#faq"}
-      ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://www.plantai.uk/#howto",
-      "name": "How to set up PAI for your plant hire business",
-      "description": "Get your fleet's profit and loss showing in under an hour.",
-      "totalTime": "PT1H",
-      "step": [
-        {"@type":"HowToStep","position":1,"name":"Add your machines","text":"Enter each machine — make, model, year, current value and finance payment. PAI covers 1 tonne micro excavators to 100 tonne quarry class."},
-        {"@type":"HowToStep","position":2,"name":"Enter one month of costs","text":"Record fuel, operator wages, finance and maintenance per machine. The dashboard immediately shows profit and loss per machine."},
-        {"@type":"HowToStep","position":3,"name":"Price the next job","text":"Tell the AI what you are quoting — muck shift, earthworks, contract crushing, a crane lift or a heavy haulage plant movement. It prices from your own rate book and cost records."}
-      ]
-    },
-    {
-      "@type": "VideoObject",
-      "name": "PAI Demo — Plant & Machinery Management Software",
-      "description": "A walkthrough of PAI, the plant and machinery management software for the UK and Ireland: adding machines, pricing a job with AI from your own rates, and running your numbers. From £29/month with a 7-day free trial.",
-      "thumbnailUrl": "https://i.ytimg.com/vi/lf3fkgrjEf8/maxresdefault.jpg",
-      "uploadDate": "2026-10-28",
-      "contentUrl": "https://www.youtube.com/watch?v=lf3fkgrjEf8",
-      "embedUrl": "https://www.youtube.com/embed/lf3fkgrjEf8",
-      "publisher": {
-        "@type": "Organization",
-        "name": "PAI — Plant Advanced Intelligence",
-        "logo": {"@type":"ImageObject","url":"https://www.plantai.uk/og-image.jpg"}
-      }
+     ]
     }
-  ]
+   ],
+   "slogan": "Plant hire management software for UK & Ireland — machine costing, job pricing and invoicing in one platform.",
+   "featureList": [
+    "Fleet transfer in about 10 minutes: upload an Excel, CSV, PDF or photo of your fleet list and check it before saving",
+    "Earthworks takeoff: cut and fill from areas and depths or a grid of levels, with tonnes, wagon loads, days and a priced quote",
+    "Hire diary with utilisation, money owed with payment reminders, LOLER and insurance alerts, company chat with usernames and login history",
+    "PAI Pulse: profit per engine hour for every machine from uploaded hours reports (CSV or PDF), idle diesel cost and anonymous peer benchmarking",
+    "Profit and loss calculated per machine, every month",
+    "Generous fleet sizes per plan at a flat monthly price",
+    "AI job pricing using your own rate book and cost records",
+    "Plant register with depreciation, finance and insurance tracking",
+    "Fuel, operator, finance and maintenance cost records per machine",
+    "Rate book covering 1T micro excavator to 100T quarry class, plus mobile, crawler and tower cranes",
+    "Wage and cost records",
+    "Sales ledger with VAT and branded invoice PDF export",
+    "Maintenance log with service scheduling and downtime tracking",
+    "Net Zero tracker using DEFRA 2024 emission factors",
+    "Quarry and demolition contract management with weighbridge tickets",
+    "Job pricing including muck shift, contract crushing, craneage and heavy haulage plant movements",
+    "Cross-device sync between desktop, tablet and mobile"
+   ],
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "United Kingdom",
+     "alternateName": "GB"
+    },
+    {
+     "@type": "Country",
+     "name": "Ireland",
+     "alternateName": "IE"
+    }
+   ],
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Plant hire companies, quarry operators, demolition contractors, crane hire companies, groundworks and earthworks businesses, muck shifting contractors"
+   },
+   "screenshot": "https://www.plantai.uk/og-image.jpg",
+   "softwareHelp": "https://www.plantai.uk/#faq",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "TrialProduct",
+    "name": "7-day free trial",
+    "description": "Full access for 7 days. No charge for 7 days. Cancel any time."
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.plantai.uk/#org",
+   "name": "Plant Advanced Intelligence",
+   "alternateName": "PAI",
+   "url": "https://www.plantai.uk/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.plantai.uk/assets/pai-logo.png",
+    "width": "512",
+    "height": "512"
+   },
+   "image": "https://www.plantai.uk/og-image.jpg",
+   "email": "paibusiness@outlook.com",
+   "telephone": "+442843729490",
+   "description": "Commercial ledger and AI job pricing software for plant hire, quarrying and demolition businesses across the UK and Ireland.",
+   "foundingDate": "2026",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "111 Church View, Castlewellan",
+    "addressLocality": "Castlewellan",
+    "postalCode": "BT31 9FY",
+    "addressRegion": "Northern Ireland",
+    "addressCountry": "GB"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "United Kingdom"
+    },
+    {
+     "@type": "Country",
+     "name": "Ireland"
+    }
+   ],
+   "knowsAbout": [
+    "Plant hire commercial management",
+    "Quarry cost control",
+    "Demolition contract pricing",
+    "Crane hire, CPA and contract lift pricing",
+    "Muck shift and earthworks pricing"
+   ],
+   "sameAs": [
+    "https://www.instagram.com/plantadvancedint/",
+    "https://www.facebook.com/profile.php?id=61595324319740",
+    "https://www.tiktok.com/@plant.advanced.int",
+    "https://www.youtube.com/@plantadvancedintelligence"
+   ],
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "sales",
+     "telephone": "'+PHONE+'",
+     "email": "paibusiness@outlook.com",
+     "availableLanguage": [
+      "en-GB",
+      "en-IE"
+     ],
+     "areaServed": [
+      "GB",
+      "IE"
+     ]
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "telephone": "'+PHONE+'",
+     "email": "paibusiness@outlook.com",
+     "availableLanguage": [
+      "en-GB",
+      "en-IE"
+     ],
+     "areaServed": [
+      "GB",
+      "IE"
+     ]
+    }
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.plantai.uk/#website",
+   "url": "https://www.plantai.uk/",
+   "name": "PAI — Plant Advanced Intelligence",
+   "description": "Commercial ledger and AI job pricing for plant hire, quarrying and demolition in the UK and Ireland.",
+   "publisher": {
+    "@id": "https://www.plantai.uk/#org"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.plantai.uk/#webpage",
+   "url": "https://www.plantai.uk/",
+   "name": "Plant Hire Software UK & Ireland | P&L Per Machine | PAI",
+   "isPartOf": {
+    "@id": "https://www.plantai.uk/#website"
+   },
+   "about": {
+    "@id": "https://www.plantai.uk/#software"
+   },
+   "primaryImageOfPage": "https://www.plantai.uk/og-image.jpg",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-10-01",
+   "dateModified": "2026-10-22",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "h1",
+     ".hero-sub",
+     ".hero-desc"
+    ]
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.plantai.uk/#service",
+   "serviceType": "Plant hire commercial management software",
+   "provider": {
+    "@id": "https://www.plantai.uk/#org"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "United Kingdom"
+    },
+    {
+     "@type": "Country",
+     "name": "Ireland"
+    }
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "PAI subscription plans",
+    "itemListElement": [
+     {
+      "@type": "OfferCatalog",
+      "name": "Records Only — £29/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Solo — £45/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Starter — £59/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Growth — £99/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Professional — £199/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Business — £349/month"
+     },
+     {
+      "@type": "OfferCatalog",
+      "name": "Enterprise — £599/month"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.plantai.uk/#faqpage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can PAI do an earthworks takeoff?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Earthworks Takeoff in the dashboard lets you measure a job by hand: enter each area with its length, width and depth (topsoil strip, reduced level dig, trenches, fill), or paste a grid of existing and proposed levels from your surveyor or GPS. PAI works out cut and fill, tonnes, wagon loads, days on site and how many wagons you need, then prices it from your own rates (excavator, haulage per load, tip per tonne, fill delivered, plant moves and margin) and saves it as a quote. It works on every plan with no AI credits used."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PAI work with Xero or Sage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. On any plan you can connect your own Xero or Sage Accounting account in a click. You sign in to Xero or Sage and approve PAI; we never see your password. New invoices are sent across automatically (as drafts in Xero, for you or your accountant to approve), and when an invoice is paid there, PAI marks it paid and Money owed updates. Only invoices, customers and payment status are shared, and you can disconnect at any time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does PAI actually do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PAI is a commercial ledger for plant hire, quarrying, demolition and earthworks businesses. You enter your machine costs — fuel, operator, finance, maintenance — and your hire income or job earnings. PAI calculates the operating profit per machine, per month. The AI assistant prices jobs using your own rate book and cost records, not national averages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PAI work for Republic of Ireland businesses?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. PAI is built for both UK and Republic of Ireland plant hire, quarrying, demolition and muck shifting businesses."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the 7-day free trial work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You set up a Stripe card subscription when you sign up, but nothing is charged for the first 7 days. During the trial you have full access. If you do not cancel before day 7, the first month is then billed. Cancel any time during the trial and you pay nothing. There is no minimum term after that."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What machine types does the rate book cover?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Excavators from 1 tonne micro to 100 tonne quarry class, CAT D3 to D11 dozers, loading shovels, articulated and rigid dump trucks, jaw crushers, cone crushers, VSI crushers, trommels and screeners, HGV tippers in 6-wheel, 8-wheel and articulated, plus mobile cranes from 20t to the largest 1000t+ heavy-lift classes, crawler cranes, tower cranes and lorry loaders. Rates are shown daily, weekly, operated and bare hire."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I upgrade or downgrade my plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can change plan at any time from within the platform. Changes take effect at your next billing date. There is no penalty for changing plan, and AI credit top-ups can be bought separately at any time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my data be there if I switch from desktop to my phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Your records sync automatically across desktop, tablet and mobile. Sign in on any device and your machines, costs, wage records and job records are there. Each account's data is encrypted and private — no other account can see it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does plant hire software cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PAI starts at £29 per month plus VAT for the Records Only plan — the full commercial ledger, P&L per machine, wage records and invoicing without the AI assistant. Plans with AI job pricing start at £45 per month plus VAT. Every plan includes a 7-day free trial, nothing charged for 7 days, cancel any time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I work out if a machine is making money?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Take what the machine earned that month — hire income or its share of job revenue — and subtract everything it cost: fuel, operator wages, finance or HP payment, maintenance and insurance. What is left is that machine's operating profit. Most plant hire businesses only do this across the whole company, which hides the machines running at a loss. PAI calculates it per machine, every month, from your own cost records."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much should I charge for muck away per cubic metre?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no single figure — it depends on haulage distance, the tip cost for the waste classification, and what your own machine and wagon cost to run. PAI works it out from your own figures, applies the bulk factor and gives a price per load and per cubic metre for your business."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a fair day rate for a 20 tonne excavator in the UK?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The right rate is the one that covers what that machine costs you to run — finance, fuel, operator and maintenance — plus margin. PAI holds a rate book from 1 tonne micro excavators to 100 tonne quarry class and prices operated, self-drive and weekly rates from your own figures."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PAI replace Xero or QuickBooks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, and it is not meant to. Accounting packages like Xero and QuickBooks give you the whole-company financial picture. PAI works alongside them at machine level — showing which machines are earning, which are costing you, and what the next job should be priced at, from your own figures. Most users run both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use PAI for crane hire and lifting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The rate book covers mobile cranes from 20 tonne city cranes to the largest 1000t+ heavy-lift classes, plus crawler cranes, tower cranes, spider cranes and lorry loaders. The AI assistant knows the difference between CPA contract plant hire and a contract lift, and flags mobilisation, counterweight transport, rigging time, the Appointed Person, slingers, lifting gear and ground mats."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How quickly can I get my existing fleet into PAI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most fleets are in within about 10 minutes. Upload the fleet list you already have, such as an Excel or CSV file, a PDF asset register, an insurance schedule or a photo of a written list. PAI reads it and shows every machine for you to check before anything is saved. Small fleets can add machines one at a time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What file sizes can I upload?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PDF up to 4MB (about 100 pages), Excel up to 4MB, CSV up to 2MB and photos up to 20MB, which are reduced automatically. You can upload up to 10 files at once, with about 500 rows per file. Each file read by the AI uses 1 AI credit. On the Records plan, CSV and Excel fleet lists are read without AI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can PAI show which machines are sitting idle in the yard?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The hire diary shows which machine is on which site and works out utilisation for every machine. Pulse adds profit per engine hour and the cost of idle running, so you can see quickly which machines to re-price, move or sell."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my whole team use PAI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Everyone signs in with your company login and picks their own username, with an optional PIN. Company chat keeps the office, yard and site in one conversation. From site you can send photos and PDFs, such as breakdowns, dockets, timesheets and tip tickets, straight to the office. Login history shows who signed in and when. Company chat is free on every plan."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.plantai.uk/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.plantai.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Platform",
+     "item": "https://www.plantai.uk/#modules"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How it works",
+     "item": "https://www.plantai.uk/#how-it-works"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Pricing",
+     "item": "https://www.plantai.uk/#pricing"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "FAQ",
+     "item": "https://www.plantai.uk/#faq"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "@id": "https://www.plantai.uk/#howto",
+   "name": "How to set up PAI for your plant hire business",
+   "description": "Get your fleet's profit and loss showing in under an hour.",
+   "totalTime": "PT1H",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Add your machines",
+     "text": "Enter each machine — make, model, year, current value and finance payment. PAI covers 1 tonne micro excavators to 100 tonne quarry class."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Enter one month of costs",
+     "text": "Record fuel, operator wages, finance and maintenance per machine. The dashboard immediately shows profit and loss per machine."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Price the next job",
+     "text": "Tell the AI what you are quoting — muck shift, earthworks, contract crushing, a crane lift or a heavy haulage plant movement. It prices from your own rate book and cost records."
+    }
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "PAI Demo — Plant & Machinery Management Software",
+   "description": "A walkthrough of PAI, the plant and machinery management software for the UK and Ireland: adding machines, pricing a job with AI from your own rates, and running your numbers. From £29/month with a 7-day free trial.",
+   "thumbnailUrl": "https://i.ytimg.com/vi/lf3fkgrjEf8/maxresdefault.jpg",
+   "uploadDate": "2026-10-28",
+   "contentUrl": "https://www.youtube.com/watch?v=lf3fkgrjEf8",
+   "embedUrl": "https://www.youtube.com/embed/lf3fkgrjEf8",
+   "publisher": {
+    "@type": "Organization",
+    "name": "PAI — Plant Advanced Intelligence",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://www.plantai.uk/og-image.jpg"
+    }
+   }
+  }
+ ]
 }
 </script>
 <style>
@@ -677,6 +930,18 @@ a{text-decoration-skip-ink:auto}
 
 /* ── HERO MEDIA (photo + floating P&L card) ── */
 
+
+.hero-usps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.hero-usps li{position:relative;padding-left:30px;font-size:15.5px;line-height:1.5;color:var(--muted,#9aa3ad)}
+.hero-usps li b{color:var(--text,#fff)}
+.hero-usps li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(34,197,94,.15);color:#22c55e;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.pl-card{position:absolute;right:16px;bottom:16px;width:min(300px,78%);background:rgba(10,13,16,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:13px;color:#eef0f2}
+.pl-h{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:12px;margin-bottom:8px}.pl-h em{font-style:normal;font-weight:600;color:#8d9095;font-size:10.5px}
+.pl-r{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}
+.pl-r b{font-weight:800}.pl-r .g{color:#22c55e}.pl-r .a{color:#f59e0b}.pl-r .r{color:#ef4444}
+.pl-f{margin-top:8px;font-size:11.5px;color:#fca5a5;font-weight:700}
+@media(max-width:760px){.hero .hero-media{overflow:visible}.hero .hero-media picture img{border-radius:18px 18px 0 0}.hero .pl-card{position:relative;right:auto;bottom:auto;width:auto;margin:0;border-radius:0 0 18px 18px;box-shadow:none}.hero-usps li{font-size:15px}}
+:root[data-theme="light"] .pl-card{background:rgba(255,255,255,.95);color:#111;border-color:rgba(0,0,0,.1)}
 .hero-media{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08)}
 .hero-media img{display:block;width:100%;height:auto}
 
@@ -810,6 +1075,10 @@ a{text-decoration-skip-ink:auto}
 .demo-price-text p{font-size:14.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
 .demo-price-text strong{color:#fff}
 @media(max-width:620px){ .demo-price-row{flex-direction:column} .demo-price-card{width:100%} }
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+.kps-fleet{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+a[aria-label="Instagram"],a[aria-label="Facebook"],a[aria-label="TikTok"],a[aria-label="YouTube"],a[aria-label="LinkedIn"]{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+@media (pointer:coarse){footer a{display:inline-block;padding:8px 0;min-height:24px}}
 </style>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#0c121a">
@@ -874,43 +1143,6 @@ a{text-decoration-skip-ink:auto}
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://www.plantai.uk/#webpage",
-  "url": "https://www.plantai.uk/",
-  "name": "Plant Hire Management Software for UK & Ireland | PAI",
-  "isPartOf": {"@id": "https://www.plantai.uk/#website"},
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": ["h1", ".hero-sub", ".five-problems", "#faq"]
-  },
-  "inLanguage": "en-GB",
-  "dateModified": "2026-11-30"
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://www.plantai.uk/#website",
-  "url": "https://www.plantai.uk/",
-  "name": "PAI — Plant Advanced Intelligence",
-  "description": "Plant and machinery management software for the UK and Ireland",
-  "publisher": {"@id": "https://www.plantai.uk/#org"},
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.plantai.uk/?q={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  },
-  "inLanguage": "en-GB"
-}
-</script>
 <style id="pai-mobile">
 /* PAI mobile layer — Dec 2026 audit */
 .kps-fleet{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1018,9 +1250,13 @@ img,video,iframe{max-width:100%}
     <div class="eyebrow"><span class="eyebrow-dot"></span>PLANT HIRE MANAGEMENT SOFTWARE · UK &amp; IRELAND</div>
     <h1 id="hero-title">You put serious money into your fleet.<br><span class="red">Now see exactly what every machine earns you.</span></h1>
     <p class="hero-sub"><b>From £29 a month.</b> Made for the people who own the machines and run the yard.</p>
-    <p class="hero-desc">Most plant hire owners find out a machine is losing money months after the fact. You don't have to. PlantAI gives you the numbers before anyone else — machine costs, job pricing from your own rates, invoices and wage records in one platform. Try it free for 7 days. Nothing charged. Cancel any time.</p>
+    <ul class="hero-usps">
+      <li><b>Profit and loss on every machine, every month</b> — spot the loss-maker now, not at year end</li>
+      <li><b>Price any job in seconds from your own rates</b> — muck away, earthworks, crane lifts, operated hire</li>
+      <li><b>Invoices with VAT, CIS and RCT done for you</b> — synced to Xero or Sage</li>
+    </ul>
     <div class="hero-ctas">
-      <button class="btn-red" style="font-size:15px;padding:13px 26px" id="hero-trial-btn" type="button" aria-label="Start your 7-day free trial">Start free <span aria-hidden="true">→</span></button>
+      <button class="btn-red" style="font-size:15px;padding:13px 26px" id="hero-trial-btn" type="button" aria-label="Start your 7-day free trial">Start 7-day free trial <span aria-hidden="true">→</span></button>
       <style>
 .hd-wrap{position:relative;display:inline-flex}
 .hd-btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border-radius:10px;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(8px);transition:border-color .2s,transform .2s;cursor:pointer;font:inherit;overflow:hidden}
@@ -1053,7 +1289,15 @@ img,video,iframe{max-width:100%}
   </div>
   <div class="hero-right">
     <div class="hero-media">
-      <picture><source srcset="/assets/excavator-earthworks.webp" type="image/webp"><img src="/assets/excavator-earthworks.jpg" alt="Tracked excavator on a UK earthworks site" width="1000" height="666" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></picture>
+      <picture><source srcset="/assets/excavator-earthworks.webp" type="image/webp"><img src="/assets/excavator-earthworks.jpg" alt="Tracked excavator on a UK earthworks site" width="1000" height="666" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto"></picture>
+      <div class="pl-card" aria-label="Example of the PAI machine profit and loss view">
+        <div class="pl-h"><span>This month · profit per machine</span><em>Example figures</em></div>
+        <div class="pl-r"><span>20t excavator</span><b class="g">+£3,140</b></div>
+        <div class="pl-r"><span>13t excavator</span><b class="g">+£1,820</b></div>
+        <div class="pl-r"><span>9t dumper</span><b class="a">+£240</b></div>
+        <div class="pl-r"><span>3t mini digger</span><b class="r">−£410</b></div>
+        <div class="pl-f">Found it: one machine losing money — this month, not at year end.</div>
+      </div>
       </div>
   </div>
 </section>
@@ -2061,6 +2305,7 @@ function unaTab(id,btn){
 <!-- ═══════════════════════════════════════════════
      PAI ASSISTANT INLINE CHAT
 ════════════════════════════════════════════════ -->
+<form name="pai-lead" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="business"><input name="page"><textarea name="transcript"></textarea></form>
 <section id="pai-chat-section" style="padding:70px 5%;background:#080c10;border-top:1px solid rgba(255,255,255,.06)">
   <div style="max-width:760px;margin:0 auto">
     <div style="text-align:center;margin-bottom:28px">
@@ -2080,7 +2325,8 @@ function unaTab(id,btn){
       </div>
       <!-- Example chips -->
       <div id="paiChatChips" style="padding:0 18px 12px;display:flex;flex-wrap:wrap;gap:7px">
-        <button onclick="paiChatSend('How much would a 20t excavator earn per day?')" style="background:#0d1016;border:1px solid #2e333b;color:#c9cbcd;border-radius:999px;padding:7px 13px;font:600 .78rem Inter,system-ui,sans-serif;cursor:pointer">How much would a 20t excavator earn per day?</button>
+        <button onclick="paiChatSend('How does PAI price a 20 tonne excavator job?')" style="background:#0d1016;border:1px solid #2e333b;color:#c9cbcd;border-radius:999px;padding:7px 13px;font:600 .78rem Inter,system-ui,sans-serif;cursor:pointer">How does PAI price a 20t job?</button>
+        <button onclick="paiChatSend('I run 8 machines in Ireland. Which plan suits me and what does it cost in euro?')" style="background:#0d1016;border:1px solid #2e333b;color:#c9cbcd;border-radius:999px;padding:7px 13px;font:600 .78rem Inter,system-ui,sans-serif;cursor:pointer">Which plan for 8 machines in Ireland?</button>
         <button onclick="paiChatSend('Which plan do I need for a 5-machine fleet?')" style="background:#0d1016;border:1px solid #2e333b;color:#c9cbcd;border-radius:999px;padding:7px 13px;font:600 .78rem Inter,system-ui,sans-serif;cursor:pointer">Which plan for a 5-machine fleet?</button>
         <button onclick="paiChatSend('Can PAI do an earthworks takeoff?')" style="background:#0d1016;border:1px solid #2e333b;color:#c9cbcd;border-radius:999px;padding:7px 13px;font:600 .78rem Inter,system-ui,sans-serif;cursor:pointer">Can PAI do earthworks takeoff?</button>
       </div>
@@ -2124,17 +2370,55 @@ function unaTab(id,btn){
     if(left>0) counter.innerHTML='✨ <strong style="color:#ff8a95">'+left+'</strong> free question'+(left===1?'':'s')+' left';
     else counter.innerHTML='<strong style="color:#ff8a95">Start your free trial for more</strong>';
   }
+  var history=[], leadShown=false, leadSent=false;
+  // Safe formatting: escape everything, then allow **bold**, line breaks and plantai.uk links / email
+  function fmt(t){
+    var h=String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+    h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    h=h.replace(/(https:\/\/www\.plantai\.uk[^\s<),]*)/g,'<a href="$1" style="color:#ff8a95">$1</a>');
+    h=h.replace(/paibusiness@outlook\.com/g,'<a href="mailto:paibusiness@outlook.com" style="color:#ff8a95">paibusiness@outlook.com</a>');
+    return h.replace(/\n/g,'<br>');
+  }
+  function leadCard(){
+    if(leadShown||leadSent) return; leadShown=true;
+    var b=addBubble('bot',
+      '<form id="paiLeadForm" style="display:grid;gap:8px;min-width:240px">'+
+      '<strong>Get a quick call back from the PAI team</strong>'+
+      '<input name="name" required placeholder="Your name" autocomplete="name" style="font:16px Inter,system-ui,sans-serif;padding:9px 11px;border-radius:9px;border:1px solid #2e333b;background:#0a0d11;color:#eef0f2">'+
+      '<input name="phone" type="tel" placeholder="Phone (or email below)" autocomplete="tel" style="font:16px Inter,system-ui,sans-serif;padding:9px 11px;border-radius:9px;border:1px solid #2e333b;background:#0a0d11;color:#eef0f2">'+
+      '<input name="email" type="email" placeholder="Email" autocomplete="email" style="font:16px Inter,system-ui,sans-serif;padding:9px 11px;border-radius:9px;border:1px solid #2e333b;background:#0a0d11;color:#eef0f2">'+
+      '<input name="business" placeholder="Business name (optional)" autocomplete="organization" style="font:16px Inter,system-ui,sans-serif;padding:9px 11px;border-radius:9px;border:1px solid #2e333b;background:#0a0d11;color:#eef0f2">'+
+      '<button type="submit" style="background:#e8293b;color:#fff;border:none;border-radius:9px;padding:10px;font-weight:700;cursor:pointer">Call me back</button>'+
+      '<span style="font-size:.72rem;color:#8d9095">We only use this to contact you about PAI. <a href="/privacy" style="color:#8d9095">Privacy</a></span></form>');
+    b.querySelector('form').addEventListener('submit',function(e){
+      e.preventDefault(); var f=e.target;
+      if(!f.phone.value.trim()&&!f.email.value.trim()){ f.phone.focus(); f.phone.placeholder='Phone or email needed'; return; }
+      var data=new URLSearchParams({'form-name':'pai-lead',name:f.name.value,phone:f.phone.value,email:f.email.value,business:f.business.value,
+        page:location.pathname,transcript:history.map(function(m){return (m.role==='user'?'Visitor: ':'Una: ')+m.content;}).join('\n').slice(0,4000)});
+      f.querySelector('button').disabled=true;
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
+        .then(function(r){ if(!r.ok) throw 0; leadSent=true; b.innerHTML='Thanks '+fmt(f.name.value.split(' ')[0])+' — the PAI team will be in touch shortly. In the meantime you can <a href="/demo" style="color:#ff8a95">try the demo fleet</a> or <a href="/login.html?signup=1" style="color:#ff8a95">start the free trial</a>.'; if(window.gtag) gtag('event','generate_lead',{method:'una_chat'}); })
+        .catch(function(){ f.querySelector('button').disabled=false; f.querySelector('button').textContent='Try again'; });
+    });
+  }
   window.paiChatSend=function(preset){
     var q=(preset||inp.value||'').trim(); if(!q||busy) return;
     if(chips) chips.style.display='none';
     inp.value=''; msgCount++;
-    addBubble('me',q.replace(/</g,'&lt;'));
+    addBubble('me',fmt(q));
     updateCounter();
-    if(msgCount>FREE){ addBubble('bot','You\'ve used your 10 free questions 👋<br><br>Start your <strong>7-day free trial</strong> to continue — nothing charged for 7 days.<br><br><a href="/login.html?signup=1" style="display:inline-block;margin-top:6px;background:#e8293b;color:#fff;padding:9px 18px;border-radius:9px;font-weight:700;text-decoration:none;font-size:.88rem">Create my account →</a>'); return; }
+    if(msgCount>FREE){ addBubble('bot','You\'ve used your 10 free questions 👋<br><br>Start your <strong>7-day free trial</strong> to continue — nothing charged for 7 days.<br><br><a href="/login.html?signup=1" style="display:inline-block;margin-top:6px;background:#e8293b;color:#fff;padding:9px 18px;border-radius:9px;font-weight:700;text-decoration:none;font-size:.88rem">Create my account →</a>'); leadCard(); return; }
     busy=true; var t=typing();
-    fetch('/.netlify/functions/pai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,context:'homepage'})})
+    fetch('/.netlify/functions/pai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,history:history,context:location.pathname})})
       .then(function(r){return r.json();})
-      .then(function(d){ t.innerHTML=d.answer||'Sorry, I couldn\'t get an answer right now. Try the free trial to chat with PAI directly.'; scrollLog(); busy=false; })
+      .then(function(d){
+        var a=String(d.answer||'Sorry, I couldn\'t get an answer right now. Email paibusiness@outlook.com or start the free trial.');
+        var wantLead=/\[\[LEAD\]\]/.test(a); a=a.replace(/\s*\[\[LEAD\]\]\s*/g,'').trim();
+        t.innerHTML=fmt(a); history.push({role:'user',content:q},{role:'assistant',content:a});
+        if(window.gtag) gtag('event','una_question',{n:msgCount});
+        scrollLog(); busy=false;
+        if(wantLead) leadCard();
+      })
       .catch(function(){ t.innerHTML='Sorry, something went wrong. <a href="/login.html?signup=1" style="color:#ff8a95">Start your free trial →</a>'; scrollLog(); busy=false; });
   };
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); paiChatSend(); }});

@@ -188,6 +188,14 @@ Best for: large fleets, multi-site operators, busy crane hire companies.
 Everything in Business. 5,000 AI credits per month.
 Best for: group operations, enterprise plant hire companies.
 
+## Ireland (EUR) prices — excluding VAT
+
+Records Only €34 · Solo €53 · Starter €69 · Growth €116 · Professional €233 · Business €409 · Enterprise €699 per month. Same features and AI credits as the UK plan of the same name.
+
+## Free trial and demo
+
+7-day free trial on every plan. A card is taken securely by Stripe at sign-up; nothing is charged for 7 days; cancel any time before then. A free demo with a sample fleet needs no sign-up: https://www.plantai.uk/demo
+
 ## Tax handling
 
 ### UK
