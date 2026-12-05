@@ -27,5 +27,5 @@ Best results come from running it on your own machine (full web access), with th
 connector on a paid plan for link-gap and broken-link data.
 
 ## Autopilot (coded)
-`seo/autopilot/run.mjs` runs everything above weekly via GitHub Actions, using Ahrefs and Claude.
+`seo/autopilot` runs everything above weekly as a Netlify scheduled function, storing data in Supabase.
 See `seo/autopilot-config.md` for setup.

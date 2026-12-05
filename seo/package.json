@@ -1,0 +1,17 @@
+{
+  "name": "drillpitch-seo-autopilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:files": "node autopilot/run.mjs",
+    "run:supabase": "node autopilot/run.mjs --store=supabase",
+    "bundle-context": "node autopilot/scripts/bundle-context.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.55.0",
+    "@supabase/supabase-js": "^2.49.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^4.0.0"
+  }
+}

@@ -8,45 +8,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parseCsv, toCsv } from "../../autopilot/lib/csv.mjs";
+import { checkUrl } from "../../autopilot/lib/linkcheck.mjs";
 
 const TARGET_DOMAIN = process.env.TARGET_DOMAIN || "drillpitch.com";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const trackerPath = process.env.TRACKER || path.resolve(here, "..", "tracker.csv");
 const args = new Set(process.argv.slice(2));
 
-function findLinks(html) {
-  const out = [];
-  const re = /<a\b[^>]*>/gi;
-  let m;
-  while ((m = re.exec(html))) {
-    const tag = m[0];
-    const href = (tag.match(/href\s*=\s*["']([^"']+)["']/i) || [])[1];
-    if (!href) continue;
-    let host;
-    try { host = new URL(href, "https://x.invalid").hostname.toLowerCase(); } catch { continue; }
-    if (host !== TARGET_DOMAIN && !host.endsWith("." + TARGET_DOMAIN)) continue;
-    const rel = ((tag.match(/rel\s*=\s*["']([^"']+)["']/i) || [])[1] || "").toLowerCase();
-    const type = /sponsored/.test(rel) ? "sponsored" : /ugc/.test(rel) ? "ugc" : /nofollow/.test(rel) ? "nofollow" : "follow";
-    out.push({ href, type });
-  }
-  return out;
-}
-
-async function check(url) {
-  try {
-    const res = await fetch(url, {
-      redirect: "follow",
-      signal: AbortSignal.timeout(20000),
-      headers: { "user-agent": "Mozilla/5.0 (compatible; backlink-checker/1.0)" },
-    });
-    if (!res.ok) return { error: `HTTP ${res.status}` };
-    const html = await res.text();
-    const robotsNoindex = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);
-    return { links: findLinks(html), robotsNoindex };
-  } catch (e) {
-    return { error: e.name === "TimeoutError" ? "timeout" : e.message };
-  }
-}
+const check = (url) => checkUrl(url, TARGET_DOMAIN);
 
 const rows = parseCsv(await readFile(trackerPath, "utf8"));
 const [header, ...data] = rows;
