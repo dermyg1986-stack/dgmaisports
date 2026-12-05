@@ -5,6 +5,44 @@
   publish   = "."
   functions = "netlify/functions"
 
+# ── Never serve server-side source or build files as static files ─
+# (functions still run at /.netlify/functions/*; this only blocks reading the code)
+[[redirects]]
+  from   = "/netlify/*"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/package.json"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/package-lock.json"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/DEPLOY_ID.txt"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/DEPLOY_ID_64_backup.txt"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
+[[redirects]]
+  from   = "/AUDIT.md"
+  to     = "/404.html"
+  status = 404
+  force  = true
+
 # ── Canonical 301 redirects: .html → clean URL ────────────────
 # Fixes duplicate URL issue in Google Search Console
 [[redirects]]
@@ -111,6 +149,12 @@
   status = 200
 
 [[redirects]]
+  from   = "/ireland.html"
+  to     = "/ireland"
+  status = 301
+  force  = true
+
+[[redirects]]
   from   = "/ireland"
   to     = "/ireland.html"
   status = 200
@@ -131,7 +175,9 @@
   for = "/*.html"
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.anthropic.com https://www.google-analytics.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';"
-    Cache-Control = "no-cache, no-store, must-revalidate"
+    # max-age=0 + must-revalidate keeps pages fresh but, unlike no-store,
+    # lets phones use the back/forward cache (instant "back" taps).
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # ── Stricter CSP for dashboard (authenticated app) ─
 [[headers]]
@@ -259,13 +305,6 @@
     Cache-Control = "public, max-age=86400"
 
 [[headers]]
-  for = "/.well-known/ai-plugin.json"
-  [headers.values]
-    Content-Type  = "application/json; charset=utf-8"
-    Cache-Control = "public, max-age=3600"
-    Access-Control-Allow-Origin = "*"
-
-[[headers]]
   for = "/.well-known/security.txt"
   [headers.values]
     Content-Type  = "text/plain; charset=utf-8"
@@ -281,6 +320,12 @@
   for = "/sitemap-blog.xml"
   [headers.values]
     Content-Type  = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/blog/feed.xml"
+  [headers.values]
+    Content-Type  = "application/rss+xml; charset=utf-8"
     Cache-Control = "public, max-age=3600"
 
 # ── Blog pages ─────────────────────────────────────

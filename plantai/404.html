@@ -17,7 +17,6 @@
   a{color:#f0273c;text-decoration:none;font-weight:600}
 </style>
 <meta name="description" content="That page does not exist. Return to plantai.uk for plant hire commercial ledger software.">
-<link rel="canonical" href="https://www.plantai.uk/404.html">
 <link rel="alternate" hreflang="en-gb" href="https://www.plantai.uk/404.html">
 <link rel="alternate" hreflang="en-ie" href="https://www.plantai.uk/404.html">
 <link rel="alternate" hreflang="x-default" href="https://www.plantai.uk/404.html">
@@ -75,6 +74,27 @@
   }catch(e){}
 })();
 </script>
+<style id="pai-mobile">
+/* PAI mobile layer — Dec 2026 audit */
+.kps-fleet{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kps-fleet table{min-width:560px}
+img,video,iframe{max-width:100%}
+.pai-yt-btn{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;background:#000;cursor:pointer;padding:0}
+.pai-yt-btn img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.pai-yt-play{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:#e8293b;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pai-yt-play::after{content:"";position:absolute;left:31px;top:16px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.pai-yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;display:block}
+.m-more{display:none}
+@media (max-width:760px){
+  html,body{overflow-x:hidden}
+  input,select,textarea{font-size:16px!important}
+  .m-fold{max-height:560px;overflow:hidden;position:relative}
+  .m-fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(rgba(10,13,16,0),var(--bg,#0a0d10));pointer-events:none}
+  .m-fold.m-open{max-height:none}
+  .m-fold.m-open::after{display:none}
+  .m-more{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 10%);margin:-6px auto 30px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#eef0f2;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;min-height:48px}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TX4NKS6C" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -485,5 +505,42 @@
   <!-- ============ end PAI assistants ============ -->
 
 <script>/* PAI cookieless visit counter */(function(){try{if(localStorage.getItem("pai_admin_session")==="1"||navigator.webdriver)return;var d=JSON.stringify({p:location.pathname,r:document.referrer,w:screen.width});if(navigator.sendBeacon)navigator.sendBeacon("/.netlify/functions/track",new Blob([d],{type:"text/plain"}));else fetch("/.netlify/functions/track",{method:"POST",body:d,keepalive:true});}catch(e){}})();</script>
+<script id="pai-mobile-js">
+/* PAI mobile layer — fold very long sections on phones (content stays in the page for search engines) */
+(function(){
+  var KEEP=['pricing','faq','contact','roi-calc','pai-chat-section'];
+  function fold(){
+    if(!window.matchMedia('(max-width:760px)').matches) return;
+    var main=document.getElementById('main')||document.querySelector('main'); if(!main) return;
+    var secs=main.querySelectorAll(':scope > section'); var n=0;
+    for(var i=0;i<secs.length;i++){
+      var s=secs[i];
+      if(KEEP.indexOf(s.id)>-1||/\b(hero|cta-s|demo-s|broch-s)\b/.test(s.className)||s.classList.contains('m-fold')) continue;
+      if(s.offsetHeight<1100) continue;
+      if(!s.id) s.id='pai-sec-'+(++n);
+      s.classList.add('m-fold');
+      var h=s.querySelector('h2'); var label=h?h.textContent.replace(/\s+/g,' ').trim().slice(0,60):'this section';
+      var b=document.createElement('button'); b.type='button'; b.className='m-more';
+      b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',s.id);
+      b.innerHTML='Show more <span aria-hidden="true">&#9662;</span>'; b.setAttribute('aria-label','Show more: '+label);
+      b.addEventListener('click',(function(sec,btn){return function(){
+        var open=sec.classList.toggle('m-open'); btn.setAttribute('aria-expanded',open?'true':'false');
+        btn.innerHTML=open?'Show less <span aria-hidden="true">&#9652;</span>':'Show more <span aria-hidden="true">&#9662;</span>';
+        if(!open) sec.scrollIntoView({block:'start'});
+      };})(s,b));
+      s.parentNode.insertBefore(b,s.nextSibling);
+    }
+  }
+  function openFor(id){ var t=id&&document.getElementById(id); var f=t&&t.closest&&t.closest('.m-fold');
+    if(f&&!f.classList.contains('m-open')){ var b=document.querySelector('.m-more[aria-controls="'+f.id+'"]'); if(b) b.click(); } }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) openFor(a.getAttribute('href').slice(1)); });
+  window.addEventListener('hashchange',function(){ openFor(location.hash.slice(1)); });
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.pai-yt-btn'); if(!b) return;
+    var w=b.parentNode, id=w.getAttribute('data-yt'); var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'; f.title='PAI demo video';
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true; w.replaceChild(f,b); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fold); else fold();
+})();
+</script>
 </body>
 </html>
