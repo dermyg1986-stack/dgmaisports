@@ -1,0 +1,12 @@
+/og-image.jpg
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
+
+/*
+  X-Content-Type-Options: nosniff
+
+/PAI-Brochure.pdf
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=86400

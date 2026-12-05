@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon-192.png">
+<title>PAI Admin Portal</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080d13;--panel:#0f1923;--panel2:#1a2535;--border:rgba(137,155,181,.15);--text:#edf0f5;--muted:#a3afbf;--red:#f0273c;--red2:#b71830;--green:#22c55e;--amber:#f59e0b;--blue:#3b82f6}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:var(--panel);border:1px solid rgba(240,39,60,.2);border-radius:16px;padding:40px;width:100%;max-width:400px}
+.login-logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:32px}
+.login-logo span{font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.login-badge{font-size:9px;letter-spacing:2px;color:var(--red);font-weight:700;text-align:center;margin-bottom:8px}
+.login-h{font-size:22px;font-weight:800;text-align:center;margin-bottom:28px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.field input{width:100%;padding:11px 13px;background:#0c141f;border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:15px;font:inherit}
+.field input:focus{outline:2px solid var(--red);border-color:transparent}
+.err{display:none;font-size:12px;color:var(--red);padding:10px 12px;background:rgba(240,39,60,.08);border-radius:8px;margin-bottom:12px}
+.login-btn{width:100%;padding:13px;background:linear-gradient(115deg,var(--red),var(--red2));border:none;border-radius:9px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font:inherit}
+.login-btn:disabled{opacity:.5}
+.login-note{font-size:11px;color:var(--muted);text-align:center;margin-top:14px}
+
+/* ADMIN SHELL */
+.adm-shell{display:none;min-height:100vh;flex-direction:column}
+.adm-header{background:var(--panel);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.adm-hbrand{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:600}
+.adm-hright{display:flex;align-items:center;gap:12px}
+.adm-hbadge{font-size:9px;letter-spacing:1px;background:var(--red);color:#fff;padding:3px 9px;border-radius:10px;font-weight:700}
+.adm-logout{padding:7px 16px;background:none;border:1px solid var(--border);border-radius:7px;color:var(--muted);font-size:12px;cursor:pointer;font:inherit}
+.adm-body{display:flex;flex:1}
+.adm-sidebar{width:220px;background:var(--panel);border-right:1px solid var(--border);padding:16px 0;flex-shrink:0;height:calc(100vh - 56px);overflow-y:auto;position:sticky;top:56px}
+.adm-nav{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:13px;color:var(--muted);cursor:pointer;border:none;background:none;width:100%;text-align:left;font:inherit;border-left:3px solid transparent;transition:all .15s}
+.adm-nav:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.adm-nav.active{color:var(--text);background:rgba(240,39,60,.08);border-left-color:var(--red)}
+.adm-nav-icon{font-size:16px;flex-shrink:0}
+.adm-main{flex:1;padding:28px;overflow-y:auto}
+.adm-view{display:none}
+.adm-view.active{display:block}
+.adm-page-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.adm-page-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+.kpi-label{font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:.3px}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.kpi-change{font-size:11px}
+.kpi-change.up{color:var(--green)}
+.kpi-change.warn{color:var(--amber)}
+.kpi-change.down{color:var(--red)}
+
+/* PANELS */
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:14px;font-weight:700;margin-bottom:16px}
+.panel-grid{display:grid;gap:14px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:10px 12px;font-size:10px;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:600}
+td{padding:11px 12px;border-bottom:1px solid rgba(137,155,181,.08);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700;letter-spacing:.3px}
+.badge-green{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-red{background:rgba(240,39,60,.12);color:var(--red)}
+.badge-blue{background:rgba(59,130,246,.12);color:var(--blue)}
+.badge-gray{background:rgba(100,116,139,.15);color:var(--muted)}
+
+/* FEED */
+.feed-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(137,155,181,.08)}
+.feed-item:last-child{border-bottom:none}
+.feed-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.feed-time{font-size:10px;color:var(--muted);flex-shrink:0}
+
+/* BAR CHART */
+.bar-row{margin-bottom:12px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.bar-track{background:rgba(255,255,255,.06);border-radius:4px;height:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s}
+
+/* BTNS */
+.btn-sm{padding:6px 14px;background:var(--red);border:none;border-radius:6px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;font:inherit}
+.btn-ghost-sm{padding:6px 12px;background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:11px;cursor:pointer;font:inherit}
+.btn-ghost-sm:hover{color:var(--text)}
+
+/* SEARCH */
+.search-input{padding:8px 12px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;width:220px;font:inherit}
+
+
+/* WEBSITE VISITS */
+.vz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vz-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.vz-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:vzp 1.8s infinite}
+.vz-dot.off{background:var(--muted);animation:none}
+@keyframes vzp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.vz-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.vz-kpis .kpi{padding:16px}
+.vz-kpis .kpi-val{font-size:26px;font-variant-numeric:tabular-nums}
+.vz-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.vz-tab{padding:6px 12px;border-radius:7px;border:1px solid var(--border);background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+.vz-tab.on{background:rgba(240,39,60,.12);border-color:rgba(240,39,60,.45);color:var(--text);font-weight:700}
+.vz-chartbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.vz-sum{font-size:12px;color:var(--muted)}
+.vz-sum b{color:var(--text);font-size:15px}
+.vz-chart{position:relative;height:260px}
+.vz-chart svg{width:100%;height:100%;display:block;overflow:visible}
+.vz-chart .gl{stroke:rgba(137,155,181,.12);stroke-width:1}
+.vz-chart .ax{fill:var(--muted);font-size:10px}
+.vz-chart .bar{fill:var(--red);pointer-events:none}
+.vz-chart .hit{fill:transparent;cursor:default}
+.vz-chart .hit:hover+.bar,.vz-chart .hit:focus+.bar{fill:#ff5a6c}
+.vz-tip{position:absolute;pointer-events:none;background:#060a10;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--muted);white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.vz-tip b{display:block;color:var(--text);font-size:15px}
+.vz-grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vz-empty{font-size:12px;color:var(--muted)}
+.vz-setup{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.6;margin-bottom:16px}
+.vz-mini{cursor:pointer}
+.vz-mini:hover{border-color:rgba(240,39,60,.45)}
+.vz-tbl{margin-top:10px;max-height:260px;overflow:auto}
+.vz-tbl td,.vz-tbl th{padding:6px 10px;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.vz-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.vz-kpis{grid-template-columns:1fr 1fr}.vz-grid4{grid-template-columns:1fr}.vz-chart{height:220px}.adm-mnav{display:flex!important}}
+.adm-mnav{display:none;gap:6px;overflow-x:auto;padding:0 0 14px}
+.adm-mnav button{flex-shrink:0;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font:inherit;font-size:12px}
+
+@media(max-width:768px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .adm-sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 44" width="60" height="25"><path fill="#f0273c" d="M2 39V10L12 2h31l9 9-15 15H16v13H2zm14-23h17l6-5H18l-2 2v3zM48 2h14l23 37H70L58 19H43l7-9h3L48 2zm40 0h14v37H88z"/></svg>
+      <span>PLANT ADVANCED<br>INTELLIGENCE</span>
+    </div>
+    <div class="login-badge">ADMIN PORTAL</div>
+    <div class="login-h">Sign in</div>
+    <div class="field"><label>Email</label><input id="a-email" type="email" autocomplete="email" placeholder="paibusiness@outlook.com"></div>
+    <div class="field"><label>Password</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="••••••••••••"></div>
+    <div class="err" id="a-err"></div>
+    <button class="login-btn" id="a-btn" onclick="adminLogin()">Access Admin Portal →</button>
+    <p class="login-note">Restricted access · PAI internal use only</p>
+  </div>
+</div>
+
+<!-- ADMIN SHELL -->
+<div class="adm-shell" id="adm-shell">
+  <!-- Header -->
+  <div class="adm-header">
+    <div class="adm-hbrand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 44" width="48" height="20"><path fill="#f0273c" d="M2 39V10L12 2h31l9 9-15 15H16v13H2zm14-23h17l6-5H18l-2 2v3zM48 2h14l23 37H70L58 19H43l7-9h3L48 2zm40 0h14v37H88z"/></svg>
+      <span>PAI ADMIN</span>
+    </div>
+    <div class="adm-hright">
+      <span class="adm-hbadge">ADMIN</span>
+      <button class="adm-logout" onclick="adminLogout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="adm-body">
+    <!-- Sidebar -->
+    <div class="adm-sidebar">
+      <button class="adm-nav active" onclick="showView('dashboard',this)"><span class="adm-nav-icon">📊</span>Dashboard</button>
+      <button class="adm-nav" onclick="showView('accounts',this)"><span class="adm-nav-icon">🏢</span>Accounts</button>
+      <button class="adm-nav" onclick="openMyPlatform()"><span class="adm-nav-icon">🚜</span>Open Platform</button>
+      <button class="adm-nav" onclick="showView('visits',this)"><span class="adm-nav-icon">📈</span>Website visits</button>
+      <button class="adm-nav" onclick="showView('trials',this)"><span class="adm-nav-icon">⏱️</span>Trials</button>
+      <button class="adm-nav" onclick="showView('revenue',this)"><span class="adm-nav-icon">💷</span>Revenue</button>
+
+      <button class="adm-nav" onclick="showView('settings',this)"><span class="adm-nav-icon">⚙️</span>Platform Settings</button>
+    </div>
+
+    <!-- Main -->
+    <div class="adm-main">
+      <div class="adm-mnav">
+        <button onclick="showView('dashboard')">Dashboard</button><button onclick="showView('visits')">Website visits</button><button onclick="showView('accounts')">Accounts</button><button onclick="showView('trials')">Trials</button><button onclick="showView('revenue')">Revenue</button><button onclick="showView('settings')">Settings</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="adm-view active" id="view-dashboard">
+        <div class="adm-page-title">Admin Dashboard</div>
+        <div class="adm-page-sub">PAI · Live overview · <span id="today-date"></span></div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Monthly Recurring Revenue</div><div class="kpi-val" style="color:var(--green)">£<span id="kpi-mrr">0</span></div><div class="kpi-change up" id="kpi-mrr-change">—</div></div>
+          <div class="kpi"><div class="kpi-label">Total Accounts</div><div class="kpi-val" id="kpi-accounts">0</div><div class="kpi-change up" id="kpi-accounts-change">—</div></div>
+          <div class="kpi"><div class="kpi-label">Active Trials</div><div class="kpi-val" style="color:var(--amber)" id="kpi-trials">0</div><div class="kpi-change warn" id="kpi-trials-change">—</div></div>
+          <div class="kpi"><div class="kpi-label">Paid Subscribers</div><div class="kpi-val" style="color:var(--green)" id="kpi-paid">0</div><div class="kpi-change up">Active</div></div>
+        </div>
+
+        <div class="panel vz-mini" onclick="showView('visits',document.querySelector('.adm-nav[onclick*=visits]'))" title="Open website visits">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0">Website visits <span class="vz-live" style="margin-left:8px"><span class="vz-dot" id="vzm-dot"></span><span id="vzm-live">—</span></span></h3>
+            <span style="font-size:12px;color:var(--muted)">Today <b style="color:var(--text)" id="vzm-today">—</b> · Last hour <b style="color:var(--text)" id="vzm-hour">—</b> · 7 days <b style="color:var(--text)" id="vzm-week">—</b> &nbsp;→</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="panel">
+            <h3>Plan Distribution</h3>
+            <div id="plan-chart"></div>
+          </div>
+          <div class="panel">
+            <h3>Recent Activity</h3>
+            <div id="activity-feed"><div style="font-size:13px;color:var(--muted)">No activity yet — accounts will appear here as users sign up.</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- WEBSITE VISITS -->
+      <div class="adm-view" id="view-visits">
+        <div class="vz-head">
+          <div>
+            <div class="adm-page-title">Website visits</div>
+            <div class="adm-page-sub" style="margin:0">Live · public pages only (your dashboard, admin and login aren't counted) · UK time · no cookies</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <span class="vz-live"><span class="vz-dot" id="vz-dot"></span><span id="vz-upd">Loading…</span></span>
+            <button class="btn-ghost-sm" id="vz-pause" onclick="vzTogglePause()">Pause</button>
+          </div>
+        </div>
+        <div id="vz-setup" class="vz-setup" hidden></div>
+
+        <div class="vz-kpis">
+          <div class="kpi"><div class="kpi-label">On the site now</div><div class="kpi-val" style="color:var(--green)" id="vz-live">—</div><div class="kpi-change">people, last 5 min</div></div>
+          <div class="kpi"><div class="kpi-label">Last minute</div><div class="kpi-val" id="vz-min">—</div><div class="kpi-change">page views</div></div>
+          <div class="kpi"><div class="kpi-label">Last hour</div><div class="kpi-val" id="vz-hour">—</div><div class="kpi-change">page views</div></div>
+          <div class="kpi"><div class="kpi-label">Today</div><div class="kpi-val" id="vz-today">—</div><div class="kpi-change" id="vz-today-u">—</div></div>
+          <div class="kpi"><div class="kpi-label">Last 7 days</div><div class="kpi-val" id="vz-week">—</div><div class="kpi-change" id="vz-month">—</div></div>
+          <div class="kpi"><div class="kpi-label">Last 365 days</div><div class="kpi-val" id="vz-year">—</div><div class="kpi-change" id="vz-all">—</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="vz-chartbar">
+            <div class="vz-tabs" role="tablist">
+              <button class="vz-tab on" data-k="minutes" onclick="vzTab(this)">Per minute</button>
+              <button class="vz-tab" data-k="hours" onclick="vzTab(this)">Per hour</button>
+              <button class="vz-tab" data-k="days" onclick="vzTab(this)">Per day</button>
+              <button class="vz-tab" data-k="weeks" onclick="vzTab(this)">Per week</button>
+              <button class="vz-tab" data-k="months" onclick="vzTab(this)">Per month</button>
+              <button class="vz-tab" data-k="years" onclick="vzTab(this)">Per year</button>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span class="vz-sum" id="vz-sum"></span>
+              <button class="btn-ghost-sm" onclick="vzToggleTable()" id="vz-tblbtn">Table</button>
+            </div>
+          </div>
+          <div class="vz-chart" id="vz-chart"><div class="vz-tip" id="vz-tip"></div></div>
+          <div class="vz-tbl" id="vz-tbl" hidden></div>
+        </div>
+
+        <div class="panel" style="padding-bottom:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <h3 style="margin:0">Where visits come from</h3>
+            <div class="vz-tabs" id="vz-range">
+              <button class="vz-tab" data-d="1" onclick="vzRange(this)">24 hours</button>
+              <button class="vz-tab on" data-d="7" onclick="vzRange(this)">7 days</button>
+              <button class="vz-tab" data-d="30" onclick="vzRange(this)">30 days</button>
+              <button class="vz-tab" data-d="365" onclick="vzRange(this)">12 months</button>
+            </div>
+          </div>
+          <div class="vz-grid4">
+            <div class="panel" style="background:var(--panel2)"><h3>Top pages</h3><div id="vz-pages"></div></div>
+            <div class="panel" style="background:var(--panel2)"><h3>Referrers</h3><div id="vz-refs"></div></div>
+            <div class="panel" style="background:var(--panel2)"><h3>Devices</h3><div id="vz-devs"></div></div>
+            <div class="panel" style="background:var(--panel2)"><h3>Countries</h3><div id="vz-ctry"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNTS -->
+      <div class="adm-view" id="view-accounts">
+        <div class="adm-page-title">All Accounts</div>
+        <div class="adm-page-sub">Every registered company on PAI</div>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <input class="search-input" type="text" placeholder="Search company or email…" oninput="filterAccounts(this.value)">
+            <button class="btn-sm" onclick="exportAccounts()">Export CSV</button>
+            <button class="btn-sm" style="background:#16a34a" onclick="downloadBackup()" title="Download a full backup of ALL customer data (off-site recovery copy)">⬇ Backup all data</button>
+            <button class="btn-sm" onclick="clearLocalData()" title="Wipe leftover account data stored in this browser">Clear local data</button>
+            <button class="btn-sm" style="background:var(--red);color:#fff;border:none" onclick="adminCreateUser()">+ Create / fix account</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Company</th><th>Contact</th><th>Email</th><th>Phone</th><th>Plan</th><th>Status</th><th>Payment</th><th>Country</th><th>VAT number</th><th>Created</th><th>Trial ends</th><th></th></tr></thead>
+              <tbody id="accounts-table"><tr><td colspan="12" style="color:var(--muted);text-align:center;padding:30px">No accounts registered yet</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRIALS -->
+      <div class="adm-view" id="view-trials">
+        <div class="adm-page-title">Trial Management</div>
+        <div class="adm-page-sub">Active free trials — monitor and convert</div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi"><div class="kpi-label">Active Trials</div><div class="kpi-val" id="t-active">0</div></div>
+          <div class="kpi"><div class="kpi-label">Expiring in 48hrs</div><div class="kpi-val" style="color:var(--red)" id="t-expiring">0</div></div>
+          <div class="kpi"><div class="kpi-label">Converted This Month</div><div class="kpi-val" style="color:var(--green)" id="t-converted">0</div></div>
+        </div>
+        <div class="panel">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Company</th><th>Plan</th><th>Started</th><th>Expires</th><th>Days left</th><th>Status</th></tr></thead>
+              <tbody id="trials-table"><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:30px">No active trials</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVENUE -->
+      <div class="adm-view" id="view-revenue">
+        <div class="adm-page-title">Revenue</div>
+        <div class="adm-page-sub">Subscription revenue overview</div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi"><div class="kpi-label">MRR</div><div class="kpi-val" style="color:var(--green)">£<span id="r-mrr">0</span></div></div>
+          <div class="kpi"><div class="kpi-label">ARR (projected)</div><div class="kpi-val">£<span id="r-arr">0</span></div></div>
+          <div class="kpi"><div class="kpi-label">Avg Revenue Per Account</div><div class="kpi-val">£<span id="r-arpa">0</span></div></div>
+        </div>
+        <div class="panel">
+          <h3>Revenue by Plan</h3>
+          <div id="revenue-breakdown"></div>
+        </div>
+      </div>
+
+
+      <!-- SETTINGS -->
+      <div class="adm-view" id="view-settings">
+        <div class="adm-page-title">Platform Settings</div>
+        <div class="adm-page-sub">Global configuration</div>
+        <div class="panel">
+          <h3>Plans & Pricing</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Plan</th><th>Price/mo</th><th>AI Credits</th><th>Machine Limit</th></tr></thead>
+              <tbody>
+                <tr><td>Records Only</td><td>£29</td><td>None</td><td>10</td></tr>
+                <tr><td>Solo</td><td>£45</td><td>75</td><td>10</td></tr>
+                <tr><td>Starter</td><td>£59</td><td>150</td><td>25</td></tr>
+                <tr><td>Growth</td><td>£99</td><td>300</td><td>50</td></tr>
+                <tr><td>Professional</td><td>£199</td><td>600</td><td>100</td></tr>
+                <tr><td>Business</td><td>£349</td><td>1,500</td><td>250</td></tr>
+                <tr><td>Enterprise</td><td>£599</td><td>5,000</td><td>Unlimited</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Environment Variables — Netlify</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:14px" id="env-summary">Checking…</p>
+          <div id="env-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_EMAIL = 'paibusiness@outlook.com'; // display only — password verified server-side
+
+const IDX_KEY     = 'pai_accounts_index';
+const ACCT_PREFIX = 'pai_acct_';
+
+const PLAN_PRICES = {records:9,solo:19,starter:39,growth:79,professional:149,business:249,enterprise:399};
+
+async function adminLogin(){
+  const email = document.getElementById('a-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('a-pass').value;
+  const err   = document.getElementById('a-err');
+  const btn   = document.getElementById('a-btn');
+  err.style.display='none';
+  if(!email||!pass){err.textContent='Please enter email and password.';err.style.display='block';return;}
+  btn.disabled=true; btn.textContent='Verifying…';
+
+  // Verified server-side — the password never lives in this file
+  try {
+    const r = await fetch('/.netlify/functions/admin-auth',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'verify', payload:{email, password:pass}})
+    });
+    const d = await r.json();
+    if(d.success){
+      localStorage.setItem('pai_admin_session','1');
+      if(d.token) localStorage.setItem('pai_admin_token', d.token);
+      try{ sessionStorage.setItem('pai_admin_pw', pass); }catch(e){}
+      document.getElementById('login-screen').style.display='none';
+      document.getElementById('adm-shell').style.display='flex';
+      loadAdminData();
+      return;
+    }
+    err.textContent = d.error || 'Invalid credentials.';
+  } catch(e) {
+    err.textContent = 'Could not reach the server. Check your connection.';
+  }
+  err.style.display='block';
+  btn.disabled=false; btn.textContent='Access Admin Portal →';
+}
+
+function adminLogout(){
+  localStorage.removeItem('pai_admin_session');
+  try{ clearInterval(VZ.timer); }catch(e){}
+  document.getElementById('adm-shell').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('a-email').value='';
+  document.getElementById('a-pass').value='';
+  document.getElementById('a-btn').disabled=false;
+  document.getElementById('a-btn').textContent='Access Admin Portal →';
+}
+
+function showView(id, btn){
+  document.querySelectorAll('.adm-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.adm-nav').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(!btn) btn=document.querySelector('.adm-nav[onclick*="\''+id+'\'"]');
+  if(btn) btn.classList.add('active');
+  if(id==='visits') setTimeout(()=>{ vzChart(); vzLoad(true); },0);
+}
+
+function getAccounts(){
+  const idx = JSON.parse(localStorage.getItem(IDX_KEY)||'[]');
+  return idx.map(id=>{
+    const a = JSON.parse(localStorage.getItem(ACCT_PREFIX+id)||'null');
+    return a?.user || null;
+  }).filter(Boolean);
+}
+
+
+// ── OPEN AN ACCOUNT IN THE PLATFORM ──────────────────────
+async function openInPlatform(companyId){
+  const token = localStorage.getItem('pai_admin_token') || 'local';
+  try{
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'account-data', payload:{token, companyId}})});
+    const d = await r.json();
+    if(!d.success){ alert(d.error||'Could not open that account.'); return; }
+
+    const c = d.company;
+    const data = d.data || {user:{},machines:[],costs:[],rates:[],staff:[],jobs:[],invoices:[],MACHINE_EARNINGS:{}};
+    data.user = Object.assign({}, data.user, {
+      accountId:'VIEW', name:c.name, email:c.email, company:c.name,
+      plan:c.plan, planStatus:c.plan_status, country:c.country||'GB',
+      initials:(c.name||'?').split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2),
+      currency:c.country==='IE'?'EUR':'GBP', currencySymbol:c.country==='IE'?'\u20AC':'\u00A3'
+    });
+    data.aiCreditsUsed  = c.ai_credits_used||0;
+    data.aiCreditsTopUp = c.ai_credits_topup||0;
+
+    localStorage.setItem('pai_acct_VIEW', JSON.stringify(data));
+    localStorage.setItem('pai_admin_return', JSON.stringify({accountId:'ADMIN', isAdmin:true}));
+    localStorage.setItem('pai_session', JSON.stringify({
+      accountId:'VIEW', isAdmin:true, viewingAs:c.name, adminToken:token, fromAdminPortal:true
+    }));
+    window.location.href = 'dashboard.html';
+  }catch(e){ alert('Could not reach the server.'); }
+}
+
+// ── EDIT AN ACCOUNT ──────────────────────────────────────
+function editAcct(companyId){
+  const a = (window._adminAccounts||[]).find(x=>x.id===companyId);
+  const c = a?._raw || {};
+  const plans = [['records','Records Only £29'],['solo','Solo £45'],['starter','Starter £59'],
+    ['growth','Growth £99'],['professional','Professional £199'],['business','Business £349'],
+    ['enterprise','Enterprise £599']];
+  const stats = [['trial','Trial'],['active','Active'],['cancelled','Cancelled'],['suspended','Suspended']];
+  const sel = (id,label,opts,val) => '<div style="margin-bottom:13px"><label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">'+label+'</label>'+
+    '<select id="'+id+'" style="width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:15px;font-family:inherit">'+
+    opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';
+  const inp = (id,label,val,type) => '<div style="margin-bottom:13px"><label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">'+label+'</label>'+
+    '<input id="'+id+'" type="'+(type||'number')+'" value="'+(val!=null?val:(type?'':'0'))+'" style="width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:15px;font-family:inherit"></div>';
+
+  const ov = document.getElementById('adm-modal') || (function(){
+    const d = document.createElement('div');
+    d.id = 'adm-modal';
+    d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px';
+    d.onclick = function(e){ if(e.target===d) d.style.display='none'; };
+    document.body.appendChild(d);
+    return d;
+  })();
+
+  ov.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:420px;width:100%" onclick="event.stopPropagation()">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">'+
+    '<h2 style="font-size:17px;font-weight:700">'+(c.name||'Account')+'</h2>'+
+    '<button onclick="document.getElementById(\'adm-modal\').style.display=\'none\'" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1">✕</button></div>'+
+    '<p style="font-size:12px;color:var(--muted);margin-bottom:18px">'+(c.email||'')+'</p>'+
+    inp('ea-name','Company name',c.name||'','text')+
+    inp('ea-contact','Contact name',c.contact_name||'','text')+
+    sel('ea-country','Country (sets £ / €)',[['GB','United Kingdom (£)'],['IE','Ireland (€)']], c.country||'GB')+
+    inp('ea-phone','Phone',c.phone||'','text')+
+    '<div style="margin:14px 0 8px;font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">VAT numbers</div>'+
+    inp('ea-vat','UK / XI VAT number',c.vat_number||'','text')+
+    inp('ea-vatie','Irish VAT number',c.vat_number_ie||'','text')+
+    '<div style="margin:14px 0 8px;font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Address</div>'+
+    inp('ea-addr1','Address line 1',c.address_line1||'','text')+
+    inp('ea-addr2','Address line 2',c.address_line2||'','text')+
+    inp('ea-city','Town / City',c.city||'','text')+
+    inp('ea-county','County',c.county||'','text')+
+    inp('ea-post','Postcode / Eircode',c.postcode||'','text')+
+    '<div style="margin:14px 0 8px;font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Plan</div>'+
+    sel('ea-plan','Plan',plans,c.plan)+
+    sel('ea-status','Status',stats,c.plan_status)+
+    '<div style="margin:10px 0;padding:10px 12px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted);line-height:1.7">Payment provider: <strong style="color:var(--text)">'+(c.stripe_subscription_id?'Stripe':(c.paypal_subscription_id?'PayPal':'None yet'))+'</strong>'+(c.stripe_subscription_id?('<br>Stripe subscription: <span style="font-family:monospace">'+c.stripe_subscription_id+'</span>'):'')+(c.paypal_subscription_id?('<br>PayPal subscription: <span style="font-family:monospace">'+c.paypal_subscription_id+'</span>'):'')+'<br><span style="font-size:11px">To cancel: set Status to Cancelled here AND cancel in Stripe (or PayPal for legacy customers) — this does not auto-cancel the provider.</span></div>'+
+    inp('ea-used','Credits used this month',c.ai_credits_used)+
+    inp('ea-topup','Top-up credits',c.ai_credits_topup)+
+    '<div style="margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Special rate (manual — you collect payment separately)</div>'+
+    inp('ea-cprice','Custom price £/mo ex-VAT (blank = standard)', c.custom_price||'')+
+    inp('ea-cmachines','Custom machine limit (blank = plan default)', c.custom_machine_limit||'')+
+    inp('ea-ccredits','Custom monthly AI credits (blank = plan default)', c.ai_credits_monthly||'')+
+    inp('ea-cnote','Note (e.g. \'mates rate, pays by BACS\')', c.custom_note||'','text')+
+    '<button onclick="saveAcct(\''+companyId+'\')" style="width:100%;padding:13px;background:var(--red);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit">Save changes</button>'+
+    '<button onclick="deleteAcct(\''+companyId+'\',\''+(c.email||'')+'\')" style="width:100%;padding:11px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:10px;color:#e8293b;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;font-family:inherit">🗑 Delete this account</button>'+
+    '</div>';
+  ov.style.display = 'flex';
+}
+
+async function saveAcct(companyId){
+  const token = localStorage.getItem('pai_admin_token') || 'local';
+  const g = id => document.getElementById(id);
+  const fields = {
+    name: g('ea-name').value,
+    contact_name: g('ea-contact').value,
+    country: g('ea-country').value,
+    currency: g('ea-country').value==='IE'?'EUR':'GBP',
+    vat_number: g('ea-vat').value.toUpperCase(),
+    vat_number_ie: g('ea-vatie').value.toUpperCase(),
+    phone: g('ea-phone').value,
+    address_line1: g('ea-addr1').value,
+    address_line2: g('ea-addr2').value,
+    city: g('ea-city').value,
+    county: g('ea-county').value,
+    postcode: g('ea-post').value.toUpperCase(),
+    plan: g('ea-plan').value,
+    plan_status: g('ea-status').value,
+    ai_credits_used: parseInt(g('ea-used').value)||0,
+    ai_credits_topup: parseInt(g('ea-topup').value)||0
+  };
+  // special rate — only send if filled
+  const cp = g('ea-cprice').value.trim(); if(cp!=='') fields.custom_price = parseFloat(cp)||0; else fields.custom_price = null;
+  const cm = g('ea-cmachines').value.trim(); if(cm!=='') fields.custom_machine_limit = parseInt(cm)||0; else fields.custom_machine_limit = null;
+  const cc = g('ea-ccredits').value.trim(); if(cc!=='') fields.ai_credits_monthly = parseInt(cc)||0;
+  fields.custom_note = g('ea-cnote').value;
+  try{
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'update-account', payload:{token, companyId, fields}})});
+    const d = await r.json();
+    document.getElementById('adm-modal').style.display='none';
+    if(d.success){ loadAdminData(); }
+    else alert(d.error||'Could not update.');
+  }catch(e){
+    document.getElementById('adm-modal').style.display='none';
+    alert('Could not reach the server.');
+  }
+}
+
+async function downloadBackup(){
+  const token = localStorage.getItem('pai_admin_token') || (JSON.parse(localStorage.getItem('pai_session')||'{}').supaToken) || '';
+  if(!token){ alert('Please sign in as admin first.'); return; }
+  try{
+    const r = await fetch('/.netlify/functions/admin-backup',{method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify({token})});
+    if(!r.ok){ const e=await r.json().catch(()=>({})); alert(e.error||'Backup failed.'); return; }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'PAI-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    alert('Backup downloaded. Keep it somewhere safe (not just this computer).');
+  }catch(e){ alert('Could not reach the backup service.'); }
+}
+
+function clearLocalData(){
+  if(!confirm('Wipe ALL account data stored in THIS browser? (The server accounts are not touched.) This clears leftover "local" test accounts from this device.')) return;
+  let n=0;
+  try{
+    // remove every pai_acct_* key and the index
+    const kill=[];
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && (k.indexOf(ACCT_PREFIX)===0 || k===IDX_KEY || k==='pai_acct_VIEW')) kill.push(k); }
+    kill.forEach(k=>{ localStorage.removeItem(k); n++; });
+    localStorage.setItem(IDX_KEY,'[]');
+  }catch(e){}
+  alert('Cleared '+n+' local item(s) from this browser.');
+  loadAdminData();
+}
+
+async function deleteAcct(companyId, email){
+  if(!confirm('Delete this account permanently? This removes the company and its data (server AND this browser). This cannot be undone.')) return;
+  const token = localStorage.getItem('pai_admin_token') || 'local';
+  const em = (email||'').toLowerCase();
+
+  // 1) Remove from browser local storage (catches "local" accounts)
+  let localRemoved = 0;
+  try{
+    const idx = JSON.parse(localStorage.getItem(IDX_KEY)||'[]');
+    const keep = [];
+    idx.forEach(id=>{
+      const raw = localStorage.getItem(ACCT_PREFIX+id);
+      let match = false;
+      if(raw){
+        try{ const a=JSON.parse(raw); const ae=(a?.user?.email||'').toLowerCase();
+          if((em && ae===em) || id===companyId){ match=true; }
+        }catch(e){}
+      }
+      if(match){ localStorage.removeItem(ACCT_PREFIX+id); localRemoved++; }
+      else keep.push(id);
+    });
+    localStorage.setItem(IDX_KEY, JSON.stringify(keep));
+    // also clear any view/session leftovers for this email
+    ['pai_acct_VIEW','pai_session'].forEach(k=>{ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); if(v && ((v.email||'').toLowerCase()===em)) localStorage.removeItem(k); }catch(e){} });
+  }catch(e){}
+
+  // 2) Remove from the server (Supabase) — only if it's a real server account
+  let serverMsg = '';
+  if(companyId && companyId!=='local' && !String(companyId).startsWith('local')){
+    try{
+      const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({action:'delete-account', payload:{token, companyId, email:em}})});
+      const d = await r.json();
+      serverMsg = d.success ? ' Server account removed.' : (' Server: '+(d.error||'not removed')+'.');
+    }catch(e){ serverMsg = ' (Could not reach server — local copy removed.)'; }
+  }
+
+  const m=document.getElementById('adm-modal'); if(m) m.style.display='none';
+  alert('Account deleted.'+(localRemoved?' Removed from this browser.':'')+serverMsg);
+  loadAdminData();
+}
+
+// ── OPEN MY OWN PLATFORM ACCOUNT ─────────────────────────
+function openMyPlatform(){
+  const id = 'ADMIN';
+  if(!localStorage.getItem('pai_acct_'+id)){
+    localStorage.setItem('pai_acct_'+id, JSON.stringify({
+      user:{accountId:id, name:'PAI Admin', email:'paibusiness@outlook.com',
+            company:'Plant Advanced Intelligence', plan:'enterprise', planStatus:'active',
+            country:'GB', initials:'PA', currency:'GBP', currencySymbol:'\u00A3', isAdmin:true},
+      aiCreditsUsed:0, aiCreditsTopUp:0,
+      machines:[],costs:[],rates:[],staff:[],jobs:[],invoices:[],MACHINE_EARNINGS:{},
+      _updatedAt:new Date().toISOString()
+    }));
+  }
+  localStorage.setItem('pai_session', JSON.stringify({
+    accountId:id, isAdmin:true, adminToken: localStorage.getItem('pai_admin_token')||'local'
+  }));
+  window.location.href = 'dashboard.html';
+}
+
+
+// ── LIVE ENV VAR STATUS ──────────────────────────────────
+async function loadEnvStatus(){
+  const token = localStorage.getItem('pai_admin_token') || 'local';
+  const list = document.getElementById('env-list');
+  const sum  = document.getElementById('env-summary');
+  if(!list) return;
+  try{
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'env-status', payload:{token}})});
+    const d = await r.json();
+    if(!d.success){ if(sum) sum.textContent='Could not check.'; return; }
+
+    const s = d.status;
+    const core = ['SITE_URL',
+                  'SUPABASE_URL','SUPABASE_ANON_KEY','SUPABASE_SERVICE_KEY',
+                  'ANTHROPIC_API_KEY','ADMIN_EMAIL','ADMIN_PASSWORD',
+                  'STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET'];
+    const missing = core.filter(k=>!s[k]);
+    const allPlans = d.plansSet === d.plansTotal;
+
+    if(sum){
+      sum.textContent = (!missing.length && allPlans)
+        ? 'All set \u2713'
+        : (missing.length ? missing.length+' missing' : '') +
+          (!allPlans ? (missing.length?' \u00B7 ':'')+d.plansSet+' of '+d.plansTotal+' Stripe price IDs set' : '');
+      sum.style.color = (!missing.length && allPlans) ? 'var(--green)' : 'var(--amber)';
+    }
+
+    const row = (name, ok, note) =>
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--panel);border-radius:8px;margin-bottom:7px">'+
+      '<code style="font-size:12px;color:var(--text)">'+name+'</code>'+
+      '<span style="font-size:12px;font-weight:600;color:'+(ok?'var(--green)':'var(--amber)')+'">'+
+      (ok?'\u2713 Set':'\u26A0 '+(note||'Not set'))+'</span></div>';
+
+    list.innerHTML = core.map(k=>row(k, s[k])).join('') +
+      row('STRIPE_PRICE_* ('+d.plansTotal+' price IDs)', allPlans, d.plansSet+' of '+d.plansTotal+' set');
+  }catch(e){
+    if(sum) sum.textContent = 'Could not reach the server.';
+  }
+}
+
+
+async function adminCreateUser(){
+  const email = prompt('Account email:');
+  if(!email) return;
+  const password = prompt('Set a password (min 8 chars, letter + number):');
+  if(!password) return;
+  const company = prompt('Company name:') || email;
+  const token = localStorage.getItem('pai_admin_token') || 'local';
+  try{
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'create-user', payload:{token, email, password, company, plan:'professional'}})});
+    const d = await r.json();
+    if(d.success){ alert(d.message || 'Done. Sign in now.'); loadAdminData(); }
+    else alert(d.error || 'Could not create the account.');
+  }catch(e){ alert('Could not reach the server.'); }
+}
+
+async function loadAdminData(){
+  // Try Supabase first for real account data
+  const token = localStorage.getItem('pai_admin_token');
+  let supaAccounts = [];
+  try {
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'accounts',payload:{token}})});
+    const d = await r.json();
+    if(d.relogin){ admExpired(); return; }
+    if(d.success && Array.isArray(d.companies)) supaAccounts = d.companies;
+  } catch(e){ console.warn('Supabase accounts fetch failed, using localStorage'); }
+
+  // SERVER-ONLY: accounts come from Supabase. We no longer show browser/local accounts.
+  const allEmails = new Set();
+  const merged = [];
+  supaAccounts.forEach(c=>{
+    if(!allEmails.has(c.email)){
+      allEmails.add(c.email);
+      merged.push({
+        id: c.id, _raw: c,
+        company: c.name, email: c.email, plan: c.plan||'trial',
+        planStatus: c.plan_status||'trial', country: c.country||'GB',
+        createdAt: c.created_at, trialEnds: c.trial_ends_at,
+        vat: c.vat_number_ie || c.vat_number || '',
+        contactName: c.contact_name || '', phone: c.phone || '',
+        address: [c.address_line1,c.address_line2,c.city,c.county,c.postcode].filter(Boolean).join(', '),
+        paypalSub: c.paypal_subscription_id || '', stripeSub: c.stripe_subscription_id || '', stripeCust: c.stripe_customer || '',
+        provider: c.stripe_subscription_id ? 'Stripe' : (c.paypal_subscription_id ? 'PayPal' : '—')
+      });
+    }
+  });
+  window._adminAccounts = merged;
+  renderAdminData(merged);
+  loadEnvStatus();
+  vzStart();
+}
+
+function renderAdminData(accounts){
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const trials   = accounts.filter(a=>a.planStatus==='trial');
+  const paid     = accounts.filter(a=>a.planStatus==='active');
+  const mrr      = paid.reduce((s,a)=>s+(PLAN_PRICES[a.plan?.toLowerCase()]||0),0);
+
+  // KPIs
+  document.getElementById('kpi-mrr').textContent     = mrr.toLocaleString();
+  document.getElementById('kpi-accounts').textContent = accounts.length;
+  document.getElementById('kpi-trials').textContent   = trials.length;
+  document.getElementById('kpi-paid').textContent     = paid.length;
+
+  // Revenue
+  document.getElementById('r-mrr').textContent  = mrr.toLocaleString();
+  document.getElementById('r-arr').textContent  = (mrr*12).toLocaleString();
+  document.getElementById('r-arpa').textContent = accounts.length ? Math.round(mrr/accounts.length) : 0;
+
+  // Trial KPIs
+  const now = Date.now();
+  const expiring48 = trials.filter(a=>a.trialEnds && new Date(a.trialEnds)-now < 48*60*60*1000).length;
+  document.getElementById('t-active').textContent   = trials.length;
+  document.getElementById('t-expiring').textContent = expiring48;
+  document.getElementById('t-converted').textContent= paid.length;
+
+  // Plan chart
+  const planCounts = {};
+  accounts.forEach(a=>{ const p=a.plan||'unknown'; planCounts[p]=(planCounts[p]||0)+1; });
+  const total = accounts.length || 1;
+  document.getElementById('plan-chart').innerHTML = Object.entries(planCounts).map(([plan,count])=>`
+    <div class="bar-row">
+      <div class="bar-label"><span style="text-transform:capitalize">${plan} (${count})</span><span style="color:var(--green)">£${((PLAN_PRICES[plan]||0)*count).toLocaleString()}/mo</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(count/total*100)}%;background:var(--red)"></div></div>
+    </div>`).join('') || '<div style="font-size:13px;color:var(--muted)">No accounts yet</div>';
+
+  // Revenue breakdown
+  document.getElementById('revenue-breakdown').innerHTML = Object.entries(PLAN_PRICES).map(([plan,price])=>{
+    const c = planCounts[plan]||0;
+    return `<div class="bar-row">
+      <div class="bar-label"><span style="text-transform:capitalize">${plan} — ${c} accounts</span><span>£${(price*c).toLocaleString()}/mo</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${c?Math.max(4,Math.round(c/total*100)):0}%;background:var(--blue)"></div></div>
+    </div>`;
+  }).join('');
+
+  // Accounts table
+  const tbody = document.getElementById('accounts-table');
+  if(!accounts.length){
+    tbody.innerHTML='<tr><td colspan="12" style="color:var(--muted);text-align:center;padding:30px">No accounts registered yet</td></tr>';
+  } else {
+    tbody.innerHTML = accounts.map(a=>`
+      <tr>
+        <td><strong>${a.company||'—'}</strong>${a.address?`<div style=\'font-size:10px;color:var(--muted);margin-top:2px\'>${a.address}</div>`:''}</td>
+        <td>${a.contactName||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td>${a.email||'—'}</td>
+        <td>${a.phone||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td style="text-transform:capitalize">${a.plan||'—'}</td>
+        <td><span class="badge ${a.planStatus==='active'?'badge-green':a.planStatus==='trial'?'badge-amber':'badge-gray'}">${a.planStatus||'—'}</span></td>
+        <td>${a.provider==='Stripe'?'<span style=\'color:#635bff;font-weight:600\'>Stripe</span>':a.provider==='PayPal'?'<span style=\'color:#0070ba;font-weight:600\'>PayPal</span>':'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td>${a.country||'GB'}</td>
+        <td style="font-family:monospace;font-size:12px">${a.vat||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td>${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</td>
+        <td>${a.trialEnds?new Date(a.trialEnds).toLocaleDateString('en-GB'):'—'}</td>
+        <td style="text-align:right;white-space:nowrap">
+          ${a.id?`<button onclick="openInPlatform('${a.id}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Open</button>
+          <button onclick="editAcct('${a.id}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Edit</button>
+          <button onclick="deleteAcct('${a.id}','${(a.email||'').replace(/'/g,"")}')" style="padding:5px 9px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:6px;color:#e8293b;font-size:11px;cursor:pointer;font-family:inherit">Delete</button>`
+          :`<span style="color:var(--muted);font-size:11px;margin-right:8px">local</span><button onclick="deleteAcct('','${(a.email||'').replace(/'/g,"")}')" style="padding:5px 9px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:6px;color:#e8293b;font-size:11px;cursor:pointer;font-family:inherit">Delete</button>`}
+        </td>
+      </tr>`).join('');
+  }
+
+  // Trials table
+  const tbody2 = document.getElementById('trials-table');
+  if(!trials.length){
+    tbody2.innerHTML='<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:30px">No active trials</td></tr>';
+  } else {
+    tbody2.innerHTML = trials.map(a=>{
+      const daysLeft = a.trialEnds ? Math.ceil((new Date(a.trialEnds)-now)/(1000*60*60*24)) : '?';
+      const col = daysLeft<=2?'var(--red)':daysLeft<=5?'var(--amber)':'var(--green)';
+      return `<tr>
+        <td><strong>${a.company||'—'}</strong></td>
+        <td style="text-transform:capitalize">${a.plan||'—'}</td>
+        <td>${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</td>
+        <td>${a.trialEnds?new Date(a.trialEnds).toLocaleDateString('en-GB'):'—'}</td>
+        <td style="color:${col};font-weight:700">${daysLeft}</td>
+        <td><span class="badge badge-amber">Trial</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Activity feed
+  const recent = [...accounts].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).slice(0,5);
+  document.getElementById('activity-feed').innerHTML = recent.length ? recent.map(a=>`
+    <div class="feed-item">
+      <div class="feed-dot" style="background:var(--green)"></div>
+      <div style="flex:1"><div style="font-size:12px"><strong>${a.company||a.email}</strong> — signed up</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:capitalize">${a.plan} plan · ${a.country||'GB'}</div></div>
+      <div class="feed-time">${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</div>
+    </div>`).join('') : '<div style="font-size:13px;color:var(--muted)">No activity yet</div>';
+}
+
+function filterAccounts(q){ const accounts = window._adminAccounts||getAccounts();
+  const rows = document.querySelectorAll('#accounts-table tr');
+  rows.forEach(r=>{
+    const t = r.textContent.toLowerCase();
+    r.style.display = (!q||t.includes(q.toLowerCase())) ? '' : 'none';
+  });
+}
+
+function exportAccounts(){
+  const accounts = getAccounts();
+  if(!accounts.length){ alert('No accounts to export.'); return; }
+  const csv = ['Company,Email,Plan,Status,Country,Created,Trial ends',
+    ...accounts.map(a=>[a.company,a.email,a.plan,a.planStatus,a.country,
+      a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'',
+      a.trialEnds?new Date(a.trialEnds).toLocaleDateString('en-GB'):''].join(','))
+  ].join('\n');
+  const b = new Blob([csv],{type:'text/csv'});
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a'); a.href=u; a.download='pai-accounts.csv'; a.click();
+}
+
+
+// ── WEBSITE VISITS (live) ───────────────────────────────
+const VZ = { stats:null, key:'minutes', days:7, paused:false, timer:null, table:false, busy:false };
+const VZ_UNIT = { minutes:'minute', hours:'hour', days:'day', weeks:'week', months:'month', years:'year' };
+function vzN(n){ return (Number(n)||0).toLocaleString('en-GB'); }
+function admExpired(){
+  try{ localStorage.removeItem('pai_admin_token'); }catch(e){}
+  adminLogout();
+  const err=document.getElementById('a-err'); err.textContent='Your admin session has expired — please sign in again.'; err.style.display='block';
+}
+async function vzLoad(force){
+  if(VZ.busy) return; if(!force && (VZ.paused || document.hidden)) return;
+  if(document.getElementById('adm-shell').style.display==='none') return;
+  VZ.busy=true;
+  try{
+    const token = localStorage.getItem('pai_admin_token') || '';
+    const r = await fetch('/.netlify/functions/admin-auth',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'visits',payload:{token,days:VZ.days}})});
+    const d = await r.json().catch(()=>({}));
+    if(d.relogin){ admExpired(); return; }
+    const setup=document.getElementById('vz-setup');
+    if(!d.success){
+      setup.hidden=false;
+      setup.innerHTML = d.setup ? '<b>Visit tracking is not switched on yet.</b><br>Open Supabase → SQL Editor, paste <b>PAI-site-visits.sql</b> and press Run. Visits start counting straight away — this page fills in live.' : '';
+      if(!d.setup) setup.textContent = d.error || 'Could not load visits.';
+      document.getElementById('vz-upd').textContent='Not connected'; document.getElementById('vz-dot').classList.add('off');
+      return;
+    }
+    setup.hidden=true;
+    VZ.stats=d.stats; vzRender();
+  }catch(e){
+    document.getElementById('vz-upd').textContent='Offline — retrying'; document.getElementById('vz-dot').classList.add('off');
+  }finally{ VZ.busy=false; }
+}
+function vzRender(){
+  const s=VZ.stats; if(!s) return;
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('vz-live',vzN(s.live)); set('vz-min',vzN(s.last_min)); set('vz-hour',vzN(s.last_hour));
+  set('vz-today',vzN(s.today)); set('vz-today-u',vzN(s.today_u)+' people');
+  set('vz-week',vzN(s.week)); set('vz-month',vzN(s.month)+' in 30 days');
+  set('vz-year',vzN(s.year)); set('vz-all',vzN(s.all_time)+' all time');
+  set('vzm-live',vzN(s.live)+' on site now'); set('vzm-today',vzN(s.today)); set('vzm-hour',vzN(s.last_hour)); set('vzm-week',vzN(s.week));
+  set('vz-upd','Updated '+new Date().toLocaleTimeString('en-GB')+' · every 15s');
+  document.getElementById('vz-dot').classList.toggle('off',VZ.paused);
+  document.getElementById('vzm-dot').classList.remove('off');
+  vzChart(); vzLists();
+}
+function vzLabel(t,unit,short){
+  const d=new Date(t.replace('T',' ').replace(/-/g,'/'));
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  if(unit==='minute') return hm;
+  if(unit==='hour') return short? hm : d.getDate()+' '+M[d.getMonth()]+' '+hm;
+  if(unit==='day') return d.getDate()+' '+M[d.getMonth()];
+  if(unit==='week') return (short?'':'Week of ')+d.getDate()+' '+M[d.getMonth()];
+  if(unit==='month') return M[d.getMonth()]+(short?'':' ')+(short?'':d.getFullYear());
+  return String(d.getFullYear());
+}
+function vzChart(){
+  const box=document.getElementById('vz-chart'), tip=document.getElementById('vz-tip');
+  const rows=(VZ.stats&&VZ.stats[VZ.key])||[], unit=VZ_UNIT[VZ.key];
+  const total=rows.reduce((a,r)=>a+r.v,0);
+  const peak=rows.reduce((a,r)=>r.v>a.v?r:a,{v:0});
+  document.getElementById('vz-sum').innerHTML = '<b>'+vzN(total)+'</b> views'+(peak.v?' · peak '+vzN(peak.v)+' ('+vzLabel(peak.t,unit)+')':'');
+  const W=box.clientWidth||800, H=box.clientHeight||260, L=40, R=6, T=10, B=24;
+  const max=Math.max(1,...rows.map(r=>r.v));
+  const raw=max/4, mag=Math.pow(10,Math.floor(Math.log10(raw||1))), tk=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw)||10*mag, tstep=Math.max(1,Math.ceil(tk)); const nice=tstep*4;
+  const ticks=4, n=rows.length||1, bw=(W-L-R)/n, gap=Math.min(2,bw*.25);
+  const y=v=>T+(H-T-B)*(1-v/nice);
+  let g='';
+  for(let i=0;i<=ticks;i++){ const v=Math.round(nice*i/ticks), yy=y(v); g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/><text class="ax" x="${L-6}" y="${yy+3}" text-anchor="end">${vzN(v)}</text>`; }
+  const every=Math.max(1,Math.ceil(n/(W<600?5:8)));
+  let bars='';
+  rows.forEach((r,i)=>{
+    const x=L+i*bw, h=Math.max(r.v?2:0,(H-T-B)-(y(r.v)-T)), yy=H-B-h, w=Math.max(1,bw-gap), rad=Math.min(4,w/2,h);
+    const path = h>0 ? `M${x},${H-B}V${yy+rad}Q${x},${yy} ${x+rad},${yy}H${x+w-rad}Q${x+w},${yy} ${x+w},${yy+rad}V${H-B}Z` : '';
+    bars+=`<rect class="hit" data-i="${i}" tabindex="0" x="${x}" y="${T}" width="${bw}" height="${H-T-B}"/><path class="bar" d="${path}"/>`;
+    if(i%every===0 || i===n-1 && n<=12) bars+=`<text class="ax" x="${x+bw/2}" y="${H-7}" text-anchor="middle">${vzLabel(r.t,unit,true)}</text>`;
+  });
+  box.querySelector('svg')?.remove();
+  box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Website views per ${VZ_UNIT[VZ.key]}">${g}${bars}</svg>`);
+  const show=e=>{ const el=e.target.closest('.hit'); if(!el){tip.style.display='none';return;} const r=rows[+el.dataset.i];
+    tip.innerHTML=''; const b=document.createElement('b'); b.textContent=vzN(r.v)+' views'; tip.appendChild(b);
+    tip.appendChild(document.createTextNode(vzN(r.u)+' people · '+vzLabel(r.t,unit)));
+    const bx=box.getBoundingClientRect(), rr=el.getBoundingClientRect();
+    tip.style.left=Math.min(bx.width-70,Math.max(70,rr.left-bx.left+rr.width/2))+'px'; tip.style.top=Math.max(40,y(r.v)-6)+'px'; tip.style.display='block'; };
+  const svg=box.querySelector('svg');
+  svg.addEventListener('pointermove',show); svg.addEventListener('focusin',show);
+  svg.addEventListener('pointerleave',()=>tip.style.display='none'); svg.addEventListener('focusout',()=>tip.style.display='none');
+  if(VZ.table) vzFillTable();
+}
+function vzFillTable(){
+  const rows=(VZ.stats&&VZ.stats[VZ.key])||[], unit=VZ_UNIT[VZ.key], el=document.getElementById('vz-tbl');
+  const t=document.createElement('table'); t.innerHTML='<thead><tr><th>'+unit.toUpperCase()+'</th><th style="text-align:right">VIEWS</th><th style="text-align:right">PEOPLE</th></tr></thead>';
+  const tb=document.createElement('tbody');
+  rows.slice().reverse().forEach(r=>{ const tr=document.createElement('tr'); [vzLabel(r.t,unit),vzN(r.v),vzN(r.u)].forEach((v,i)=>{ const td=document.createElement('td'); td.textContent=v; if(i) td.style.textAlign='right'; tr.appendChild(td); }); tb.appendChild(tr); });
+  t.appendChild(tb); el.innerHTML=''; el.appendChild(t);
+}
+function vzToggleTable(){ VZ.table=!VZ.table; const el=document.getElementById('vz-tbl'); el.hidden=!VZ.table; document.getElementById('vz-tblbtn').textContent=VZ.table?'Hide table':'Table'; if(VZ.table) vzFillTable(); }
+function vzList(id,items,fmt){
+  const el=document.getElementById(id); el.innerHTML='';
+  if(!items||!items.length){ el.innerHTML='<div class="vz-empty">No visits in this period yet.</div>'; return; }
+  const max=Math.max(...items.map(x=>x.v)), tot=items.reduce((a,x)=>a+x.v,0);
+  items.forEach(x=>{
+    const row=document.createElement('div'); row.className='bar-row';
+    const lab=document.createElement('div'); lab.className='bar-label';
+    const a=document.createElement('span'); a.textContent=fmt?fmt(x.k):x.k; a.style.color='var(--text)';
+    const b=document.createElement('span'); b.textContent=vzN(x.v)+' · '+Math.round(x.v/tot*100)+'%';
+    lab.append(a,b);
+    const tr=document.createElement('div'); tr.className='bar-track';
+    const f=document.createElement('div'); f.className='bar-fill'; f.style.width=Math.max(2,Math.round(x.v/max*100))+'%'; f.style.background='var(--red)';
+    tr.appendChild(f); row.append(lab,tr); el.appendChild(row);
+  });
+}
+const VZ_CTRY={GB:'United Kingdom',IE:'Ireland',US:'United States',FR:'France',DE:'Germany',ES:'Spain',NL:'Netherlands',AU:'Australia',CA:'Canada',IN:'India',PL:'Poland','??':'Unknown'};
+function vzLists(){
+  const s=VZ.stats;
+  vzList('vz-pages',s.top_pages,k=>k==='/'?'/ (homepage)':k);
+  vzList('vz-refs',s.referrers);
+  vzList('vz-devs',s.devices,k=>k.charAt(0).toUpperCase()+k.slice(1));
+  vzList('vz-ctry',s.countries,k=>VZ_CTRY[k]||k);
+}
+function vzTab(btn){ document.querySelectorAll('.vz-chartbar .vz-tab').forEach(b=>b.classList.toggle('on',b===btn)); VZ.key=btn.dataset.k; vzChart(); }
+function vzRange(btn){ document.querySelectorAll('#vz-range .vz-tab').forEach(b=>b.classList.toggle('on',b===btn)); VZ.days=+btn.dataset.d; vzLoad(true); }
+function vzTogglePause(){ VZ.paused=!VZ.paused; document.getElementById('vz-pause').textContent=VZ.paused?'Resume':'Pause'; document.getElementById('vz-dot').classList.toggle('off',VZ.paused); if(!VZ.paused) vzLoad(true); else document.getElementById('vz-upd').textContent='Paused'; }
+function vzStart(){ vzLoad(true); clearInterval(VZ.timer); VZ.timer=setInterval(()=>vzLoad(false),15000); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) vzLoad(false); });
+window.addEventListener('resize',()=>{ clearTimeout(VZ._rz); VZ._rz=setTimeout(vzChart,150); });
+
+// Auto-login if session exists
+if(localStorage.getItem('pai_admin_session')==='1'){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('adm-shell').style.display='flex';
+  loadAdminData();
+}
+
+// Enter key on login
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&document.getElementById('login-screen').style.display!=='none') adminLogin(); });
+document.getElementById('a-email').focus();
+document.getElementById('today-date') && (document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
+</script>
+</body>
+</html>

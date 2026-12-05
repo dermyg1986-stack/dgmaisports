@@ -1,0 +1,207 @@
+// PAI AI Proxy — Netlify serverless function
+// Keeps ANTHROPIC_API_KEY server-side at all times
+// Browser calls: POST /.netlify/functions/ai
+// ─────────────────────────────────────────────
+
+const ALLOWED_ORIGINS = [
+  'https://www.plantai.uk',
+  'https://plantai.uk',
+  'http://localhost:8888',
+];
+
+
+const SB_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SB_ANON = process.env.SUPABASE_ANON_KEY || '';
+async function verifyToken(token){
+  if(!token || !SB_URL || !SB_ANON) return null;
+  try{
+    const r = await fetch(SB_URL+'/auth/v1/user',{ headers:{ 'apikey':SB_ANON, 'Authorization':'Bearer '+token } });
+    if(!r.ok) return null;
+    const u = await r.json();
+    return u?.id || null;
+  }catch{ return null; }
+}
+
+const corsHeaders = (origin) => ({
+  'Content-Type': 'application/json',
+  'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes(origin)
+    ? origin
+    : ALLOWED_ORIGINS[0],
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Vary': 'Origin',
+});
+
+exports.handler = async (event) => {
+  const origin = event.headers?.origin || event.headers?.Origin || '';
+
+  // Handle CORS preflight
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 204, headers: corsHeaders(origin), body: '' };
+  }
+
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, headers: corsHeaders(origin), body: 'Method Not Allowed' };
+  }
+
+  const KEY = (process.env.ANTHROPIC_API_KEY || '').trim();
+  if (!KEY) {
+    console.error('PAI: ANTHROPIC_API_KEY not set');
+    return {
+      statusCode: 500,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'ANTHROPIC_API_KEY is not set in Netlify environment variables.' })
+    };
+  }
+  if (!KEY.startsWith('sk-ant-')) {
+    console.error('PAI: ANTHROPIC_API_KEY does not look like an Anthropic key');
+    return {
+      statusCode: 500,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'ANTHROPIC_API_KEY does not look right — it should start with sk-ant-' })
+    };
+  }
+
+  // Gate: only a signed-in customer with a valid Supabase token may use the AI (stops bill abuse)
+  let _authToken;
+  try { _authToken = JSON.parse(event.body||'{}').token; } catch(e){}
+  const _uid = await verifyToken(_authToken);
+  if(!_uid){ return { statusCode: 401, headers: corsHeaders(origin), body: JSON.stringify({ error: 'Please sign in to use the AI assistant.' }) }; }
+
+  let messages, system, token, extract;
+  try {
+    ({ messages, system, token, extract } = JSON.parse(event.body));
+  } catch {
+    return {
+      statusCode: 400,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'Invalid JSON body' })
+    };
+  }
+
+  // Validate
+  if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    return {
+      statusCode: 400,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'No messages provided' })
+    };
+  }
+  if (messages.length > 40) {
+    return {
+      statusCode: 400,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'Message history too long' })
+    };
+  }
+
+  // Sanitise — allow string content OR an array of content blocks (text + document + image)
+  const sanitised = messages
+    .filter(m => m?.role && m?.content)
+    .map(m => {
+      const role = m.role === 'user' ? 'user' : 'assistant';
+      if (typeof m.content === 'string') return { role, content: m.content.slice(0, 8000) };
+      if (Array.isArray(m.content)) {
+        const blocks = m.content.filter(b => b && b.type).slice(0, 6).map(b => {
+          // extract mode (file import: fleet lists, supplier invoices, hours reports) allows long CSV text
+          if (b.type === 'text') return { type: 'text', text: (b.text || '').slice(0, extract ? 60000 : 8000) };
+          return b; // document / image blocks pass through
+        });
+        return { role, content: blocks };
+      }
+      return { role, content: String(m.content).slice(0, 8000) };
+    });
+
+  if (sanitised.length === 0) {
+    return {
+      statusCode: 400,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: 'No valid messages' })
+    };
+  }
+
+  // Current model first, older ones as fallback. ANTHROPIC_MODEL env var overrides.
+  const MODELS = process.env.ANTHROPIC_MODEL
+    ? [process.env.ANTHROPIC_MODEL.trim()]
+    : ['claude-opus-4-8', 'claude-sonnet-4-6'];
+
+  let response, data, lastErr = '';
+
+  for (const model of MODELS) {
+    response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': KEY,
+        'anthropic-version': '2023-06-01',
+        // Extended prompt caching — 1-hour TTL (vs default 5-min).
+        // Keeps the large system prompt warm across a full work session.
+        'anthropic-beta': 'extended-cache-ttl-2025-04-11',
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: extract ? 4000 : 1200,   // imports return long JSON lists
+        // System prompt cached with explicit cache_control — 1-hour TTL.
+        // This means the large trade-knowledge system prompt is billed at ~10% token cost
+        // for every message after the first in a session, instead of full price every time.
+        system: system ? [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }] : [],
+        // Trim conversation history: keep first message (context) + last 18 turns.
+        // Prevents context window bloat in long sessions and caps per-message cost.
+        messages: sanitised.length > 20
+          ? [sanitised[0], ...sanitised.slice(-18)]
+          : sanitised,
+      }),
+    });
+
+    data = await response.json();
+
+    if (response.ok) { lastErr = ''; break; }
+
+    lastErr = data?.error?.message || data?.message || ('HTTP ' + response.status);
+    console.error('PAI Anthropic error [' + model + ']:', response.status, lastErr);
+
+    // Only try the next model if this one does not exist. Anything else is fatal.
+    const modelGone = response.status === 404 ||
+      (response.status === 400 && /model/i.test(lastErr)) ||
+      (/model/i.test(lastErr) && /not.*found|invalid|does not exist|deprecat/i.test(lastErr));
+    if (!modelGone) break;
+  }
+
+  try {
+    if (!response.ok) {
+      console.error('PAI Anthropic error:', response.status, data);
+      const m = lastErr || ('HTTP ' + response.status);
+      let friendly = m;
+      if (/model/i.test(m) && /not.*found|invalid|does not exist/i.test(m)) {
+        friendly = 'The AI model name is not valid: ' + m;
+      } else if (response.status === 401) {
+        friendly = 'ANTHROPIC_API_KEY is missing or invalid in Netlify.';
+      } else if (response.status === 429) {
+        friendly = 'Rate limited by the AI service. Wait a moment and try again.';
+      } else if (/credit|balance|insufficient/i.test(m)) {
+        friendly = 'Your Anthropic account has no credit. Top it up at console.anthropic.com → Billing.';
+      } else if (/model/i.test(m)) {
+        friendly = 'No working AI model found. Tried: ' + MODELS.join(', ') + '. Last error: ' + m;
+      }
+      return {
+        statusCode: 502,
+        headers: corsHeaders(origin),
+        body: JSON.stringify({ error: friendly, _status: response.status })
+      };
+    }
+
+    return {
+      statusCode: 200,
+      headers: corsHeaders(origin),
+      body: JSON.stringify(data)
+    };
+
+  } catch (err) {
+    console.error('PAI function error:', err);
+    return {
+      statusCode: 500,
+      headers: corsHeaders(origin),
+      body: JSON.stringify({ error: err.message })
+    };
+  }
+};

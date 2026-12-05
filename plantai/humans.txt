@@ -1,0 +1,13 @@
+/* TEAM */
+Founder & Developer: Diarmait McClean
+Contact: paibusiness@outlook.com
+Location: Northern Ireland, United Kingdom
+
+/* SITE */
+Language: English (UK), English (Ireland)
+Doctype: HTML5
+Technology: Supabase, Netlify, Anthropic Claude API
+Last update: 2026/11/30
+
+/* THANKS */
+Built for plant hire, earthworks, quarry and demolition businesses across the UK and Ireland.

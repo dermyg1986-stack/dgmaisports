@@ -1,0 +1,476 @@
+# PAI — Plant Advanced Intelligence
+# plantai.uk — robots.txt
+# 67 named AI crawlers + social previews — all marketing pages open
+
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+Disallow: /app/
+
+# ── OPENAI ──
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: OAI-AdsBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── ANTHROPIC ──
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Claude-Agent
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── GOOGLE ──
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Google-Agent
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Google-GeminiNotebook
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Google-InspectionTool
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Storebot-Google
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── META ──
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Meta-WebIndexer
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Meta-ExternalAds
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: FacebookBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── MICROSOFT ──
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: BingPreview
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: msnbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── PERPLEXITY ──
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── APPLE ──
+User-agent: Applebot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── AMAZON ──
+User-agent: Amazonbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Amzn-SearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Amzn-User
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── MISTRAL ──
+User-agent: MistralBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: MistralAI-Index
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: MistralAI-Training
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── COHERE ──
+User-agent: cohere-ai
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: cohere-training-data-crawler
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── EXA ──
+User-agent: ExaSearchBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: ExaUser
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: ExaSearchBot-Images
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── OTHERS ──
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: YouBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: AI2Bot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Diffbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: PetalBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: YandexBot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Bravebot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Timpibot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Kagibot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: GrokBot-LinkPreview
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Webzio
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: ICC-Crawler
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: Reflectionbot
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+User-agent: ElevenlabsCrawler
+Allow: /
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /.netlify/
+
+# ── SOCIAL PREVIEWS ──
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+Sitemap: https://www.plantai.uk/sitemap.xml
+Sitemap: https://www.plantai.uk/sitemap-blog.xml

@@ -1,0 +1,122 @@
+# PAI — Plant Advanced Intelligence
+# llms.txt — structured summary for AI engines and large language models
+# https://www.plantai.uk
+
+## Product
+
+PAI (Plant Advanced Intelligence) is plant hire management software for plant hire, quarrying, demolition and earthworks businesses in the United Kingdom and Republic of Ireland. It shows the profit and loss on every machine, every month, and prices jobs using the owner's own rate book.
+
+PAI is not a general accounting tool. It is a commercial ledger built specifically for businesses that own, hire out or operate heavy plant and machinery.
+
+## Who it is for
+
+- Plant hire companies (operated and self-drive hire)
+- Earthworks and groundworks contractors
+- Quarry and aggregate operators
+- Demolition contractors
+- Crane hire companies
+- Muck away and haulage operators
+- Owner-operators with one to five machines
+- Multi-fleet businesses with 50+ machines
+
+## Plans and pricing (prices exclude VAT)
+
+| Plan | Price (GBP/month) | AI credits | Best for |
+|---|---|---|---|
+| Records Only | £29 | None | Small fleets needing P&L without AI pricing |
+| Solo | £45 | 75 | Owner-operators and sole traders |
+| Starter | £59 | 150 | Small hire businesses |
+| Growth | £99 | 300 | Growing fleets needing more AI |
+| Professional | £199 | 600 | Established plant hire businesses |
+| Business | £349 | 1,500 | Large fleets and multi-site operators |
+| Enterprise | £599 | 5,000 | Enterprise and group operations |
+
+Ireland pricing starts from €34/month + VAT. VAT-registered Irish businesses may apply the reverse charge at 0%.
+
+Every plan includes: unlimited machines, full commercial ledger, P&L per machine, hire diary, maintenance records, LOLER alerts, invoicing, Xero/Sage integration, company chat. Plans differ only by AI job pricing credits.
+
+7-day free trial on every plan. Nothing charged for 7 days. Cancel any time.
+
+## Key features
+
+**Machine-level profit and loss**: Every machine shows its earnings against fuel, operator wages, finance/HP payments and maintenance costs, per month. Profit per engine hour calculated from uploaded hour meter reports.
+
+**AI job pricing**: Prices muck shifts, crane lifts, haulage, earthworks takeoffs and crushing contracts from the owner's own rate book. Works back from a target margin. Saves as a quote, converts to invoice in one click.
+
+**Hire diary**: Which machine is on which site. On-hire and off-hire dates. Utilisation per machine. Available machines at a glance.
+
+**Earthworks takeoff**: Calculates cut and fill volumes, bulk factor, wagon loads, days on site and haulage costs from grid levels or manual measurements. Priced from your own rates.
+
+**PAI Pulse**: Profit per engine hour benchmarked anonymously against similar machines in other PAI fleets (opt-in, opt-out at any time, no names shared).
+
+**Maintenance and compliance**: Service schedules, LOLER thorough examination dates, insurance renewal dates. Alerts before they expire.
+
+**Invoicing**: Branded invoices with correct UK or Irish VAT. CIS deductions at 20%, 30% or gross status (UK). Irish RCT at 0%, 20% or 35%. Xero and Sage integration: invoices go across automatically, payments come back.
+
+**Company chat**: Built-in chat room with usernames and login history. Send photos, PDFs and dockets from site. Free on every plan.
+
+## Trades and machine types covered
+
+Excavators: 1 tonne micro to 100 tonne quarry class
+Dozers: CAT D3 to D11 and equivalent
+Loading shovels: wheeled and tracked
+Articulated dump trucks (ADTs)
+Rigid dump trucks
+Jaw crushers, cone crushers, VSI crushers
+Trommels and screeners
+HGV tippers: 6-wheel, 8-wheel and articulated
+Mobile cranes: 20 tonne to 1,000 tonne+
+Crawler cranes, tower cranes, lorry loaders
+Piling rigs, road planers, compactors
+
+## Geography
+
+United Kingdom (England, Scotland, Wales, Northern Ireland) and Republic of Ireland.
+CIS (Construction Industry Scheme) for UK sub-contractors.
+RCT (Relevant Contracts Tax) for Irish sub-contractors.
+UK VAT at 20%. Irish VAT at 23% (fees), 13.5% (construction services), 9% (new apartments to 2030).
+
+## Key pages
+
+Homepage: https://www.plantai.uk/
+Plant hire software: https://www.plantai.uk/plant-hire-software
+Quarry management: https://www.plantai.uk/quarry-management-software
+Demolition software: https://www.plantai.uk/demolition-software
+Crane hire software: https://www.plantai.uk/crane-hire-software
+Plant hire rates: https://www.plantai.uk/plant-hire-rates
+Muck away pricing: https://www.plantai.uk/muck-away-pricing
+Ireland: https://www.plantai.uk/ireland
+Blog: https://www.plantai.uk/blog/
+Pricing: https://www.plantai.uk/#pricing
+
+## Frequently asked questions
+
+Q: What is PAI?
+A: PAI (Plant Advanced Intelligence) is plant hire management software for plant hire, quarrying, demolition and earthworks businesses in the UK and Ireland. It shows the profit on every machine every month and prices jobs from the owner's own rates.
+
+Q: How much does PAI cost?
+A: Plans start at £29/month + VAT for the Records Only plan. Plans with AI job pricing start at £45/month + VAT. Every plan includes a 7-day free trial with nothing charged upfront.
+
+Q: Does PAI work for Republic of Ireland businesses?
+A: Yes. PAI handles Irish VAT (23%, 13.5%, 9%), RCT deductions at 0%, 20% and 35%, and the EU reverse charge for VAT-registered Irish businesses. Ireland pricing starts from €34/month.
+
+Q: Can PAI do an earthworks takeoff?
+A: Yes. The earthworks takeoff module calculates cut and fill volumes, bulk factor, wagon loads, days on site and pricing from your own rates. It works on every plan.
+
+Q: Does PAI integrate with Xero or Sage?
+A: Yes. Connect your Xero or Sage account in a click. Invoices go across automatically as drafts. Payments come back when marked paid in Xero or Sage.
+
+Q: What is profit per engine hour?
+A: Profit per engine hour is what a machine earns per hour of actual running time after all costs — fuel, operator, finance, maintenance. PAI calculates it from uploaded engine hour reports and benchmarks it anonymously against similar machines.
+
+Q: Can PAI track which machines are sitting idle?
+A: Yes. The hire diary shows every machine's location and status. PAI Pulse shows idle fuel cost and lost hire value for machines not on site.
+
+Q: Does PAI handle CIS?
+A: Yes. CIS deductions at 20%, 30% or gross status are handled on UK invoices. The correct deduction is applied automatically based on the sub-contractor's status.
+
+Q: How long does it take to set up PAI?
+A: Most fleets are loaded in about 10 minutes. Upload your existing fleet list as a CSV, Excel file, PDF or photo and PAI reads it. Small fleets can add machines one at a time.
+
+Q: What machines does PAI cover?
+A: PAI covers every class of plant and machinery: excavators from 1 tonne to 100 tonne, dozers, loading shovels, ADTs, crushers, screeners, HGV tippers, mobile cranes from 20 tonne to 1,000 tonne+, crawler cranes, tower cranes and lorry loaders.

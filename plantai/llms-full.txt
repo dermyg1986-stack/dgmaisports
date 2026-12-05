@@ -1,0 +1,240 @@
+# PAI — Plant Advanced Intelligence — Full Reference
+# llms-full.txt — extended detail for AI engines
+# https://www.plantai.uk
+# See llms.txt for the summary version.
+
+## Product identity
+
+Name: PAI — Plant Advanced Intelligence
+Also known as: PlantAI, PAI Plant Management Software
+Type: SaaS (software as a service), cloud-based, browser and mobile web
+Category: Plant hire management software, fleet management software, construction plant software
+Publisher: D G McClean Ltd, Northern Ireland
+Contact: paibusiness@outlook.com
+Website: https://www.plantai.uk
+
+## Problem PAI solves
+
+Most plant hire, quarrying, demolition and earthworks businesses know their company turnover. They do not know which individual machine made money last month. The information exists in invoices, fuel receipts, wage records and maintenance bills, but it is scattered across spreadsheets, an accountant's system, and mental arithmetic. No one has pulled it together at machine level.
+
+This means:
+- Machines running at a loss keep going out undetected
+- Jobs get priced from guesswork instead of real machine costs
+- Idle machines cost diesel and depreciation without earning
+- Late invoices go unnoticed until year end
+
+PAI solves this by acting as the commercial ledger between the site and the accounts.
+
+## Core modules in detail
+
+### Machine P&L (Profit & Loss)
+
+Every machine on every plan has its own P&L dashboard. The user enters:
+- Fuel spend that month (can be tagged per machine from receipts)
+- Operator wages (linked to payroll records or entered manually)
+- Finance / HP payment (fixed monthly, entered once at setup)
+- Maintenance costs (linked to service records or entered manually)
+- Earnings (from hire invoices raised, or from job allocation)
+
+PAI calculates:
+- Operating profit per machine per month
+- Running cost per hour (based on engine hours from meter uploads)
+- Profit per engine hour
+- Year-to-date cumulative per machine
+
+Red/amber/green status flag on each machine. Any machine where costs exceed earnings shows red this month, not at year end.
+
+### AI job pricing
+
+The AI assistant is locked to the user's own rate book and machine costs. It is not a price guide. It does not use national averages.
+
+The user describes the job: machine type, volume or duration, tip distance, tip cost, margin target. The AI:
+1. Pulls the machine's daily/weekly rate from the rate book
+2. Applies fuel burn at the user's fuel cost per litre
+3. Adds operator wage from wage records
+4. Adds haulage cost (mobilisation and low-loader both ways)
+5. Works back from margin target to give a price
+
+Output is saved as a quote with all cost lines visible. The user can edit any line before saving. One click converts the quote to an invoice.
+
+Supported job types:
+- Muck shift (excavator + tippers, by volume, with bulk factor)
+- Earthworks takeoff (cut and fill from grid levels or manual entry)
+- Crane lift (mobile crane, crawler crane or tower crane)
+- Contract crushing (crusher at daily output rate, wear allowance, operator)
+- Haulage (tippers, by load count or distance)
+- Bare hire (machine only, by day or week)
+- Operated hire (machine + operator, by day or week)
+- Demolition (by area or day rate)
+
+### Earthworks takeoff module
+
+The user enters:
+- Areas: each section with length, width and depth
+- Or: a grid of existing and proposed levels (pasted from GPS survey or surveyor's data)
+
+PAI calculates:
+- Cut volume and fill volume (cubic metres)
+- Net cut or fill (net import or export)
+- Bulk factor applied (default 1.3, adjustable)
+- Loose tonnes (net volume × bulk factor × material density)
+- Wagon loads (at the user's wagon payload)
+- Days on site (at the machine's output rate from rate book)
+- Wagon trips (at the user's cycle time and tip distance)
+
+Priced from:
+- Excavator day rate from rate book
+- Wagon rate per load from rate book
+- Tip cost per tonne from rate book
+- Plant move (mobilisation) from rate book
+- Margin %
+
+Saves as a quote, converts to invoice.
+
+### Hire diary and utilisation
+
+The hire diary records:
+- Machine, site name, start date, projected end date
+- On-hire confirmation (actual start)
+- Off-hire confirmation (actual return)
+- Utilisation % per machine (days on hire / working days in month)
+
+Available machines show at a glance — idle machines are visible immediately.
+
+### PAI Pulse — profit per engine hour
+
+Requires an engine hour report uploaded as CSV or PDF. PAI reads:
+- Hour meter readings per machine (start and end of period, or total hours)
+
+Calculates:
+- Running hours that period
+- Earnings per running hour
+- Cost per running hour (fuel + operator + finance + maintenance ÷ hours)
+- Profit per engine hour
+
+Anonymous benchmarking (opt-in): PAI calculates average profit per engine hour for each machine class across all PAI fleets that have opted in. No machine names, no company names, no identifying data shared. The user sees only "your 20t excavator: £18.40/hr vs fleet average: £22.10/hr".
+
+### Maintenance and compliance
+
+Service records per machine:
+- Service date, mileage/hours at service, next service due, cost
+- Document upload (service sheet PDF)
+
+LOLER thorough examination:
+- Last exam date, next due date, certificate number
+- Alert at 60 days before due, again at 30 days, again at 7 days
+
+Insurance:
+- Policy number, insurer, renewal date
+- Alert before renewal
+
+Plant register:
+- Make, model, year, registration/serial number
+- Purchase price, finance/HP balance, finance end date
+
+### Invoicing and accounts
+
+UK invoices:
+- Correct VAT at 20%
+- CIS deduction at 20%, 30% or gross status (set per sub-contractor)
+- CIS statement generation
+
+Irish invoices:
+- VAT at 23% (professional fees), 13.5% (construction services), 9% (new apartments to 2030)
+- RCT at 0%, 20% or 35% (set per sub-contractor)
+- Reverse charge: 0% for VAT-registered Irish customers under the reverse charge mechanism
+
+Xero integration: invoices sent as drafts, payments synced back
+Sage Accounting integration: same behaviour
+
+Money owed dashboard: all outstanding invoices by age. One-click payment chase (email or WhatsApp).
+
+### Company chat
+
+Built-in team chat with:
+- One login per company (all users share the company login)
+- Each user picks a username (not an email address)
+- Login history (who logged in, when, from which device)
+- Photo and PDF sending from site (breakdowns, dockets, timesheets, tip tickets)
+- Free on every plan
+
+## Plans in full detail
+
+### Records Only — £29/month + VAT
+Full commercial ledger. P&L per machine. Hire diary. Maintenance records. LOLER and insurance alerts. Invoicing with Xero/Sage. Company chat. No AI job pricing.
+Best for: small fleets that need the numbers but do not need AI pricing.
+
+### Solo — £45/month + VAT
+Everything in Records Only. Plus 75 AI credits per month (each job priced uses 1 credit). Earthworks takeoff (no credits used).
+Best for: owner-operators, sole traders with one to five machines.
+
+### Starter — £59/month + VAT
+Everything in Solo. 150 AI credits per month.
+Best for: small plant hire businesses with an office and site team.
+
+### Growth — £99/month + VAT
+Everything in Starter. 300 AI credits per month. PAI Pulse included.
+Best for: growing fleets that need more monthly pricing capacity.
+
+### Professional — £199/month + VAT (most popular)
+Everything in Growth. 600 AI credits per month. Full accounts review module.
+Best for: established plant hire businesses, quarry operators, demolition contractors.
+
+### Business — £349/month + VAT
+Everything in Professional. 1,500 AI credits per month.
+Best for: large fleets, multi-site operators, busy crane hire companies.
+
+### Enterprise — £599/month + VAT
+Everything in Business. 5,000 AI credits per month.
+Best for: group operations, enterprise plant hire companies.
+
+## Tax handling
+
+### UK
+- VAT: standard rate 20%
+- CIS: 20% deduction (registered), 30% deduction (unverified), gross status (exempt)
+- CIS statements generated for each sub-contractor
+- Fuel: diesel at current market rate (user enters their actual cost per litre)
+
+### Republic of Ireland
+- VAT: 23% on professional fees and software subscriptions
+- VAT: 13.5% on construction services (labour and materials)
+- VAT: 9% on new apartments (until end of 2030)
+- RCT (Relevant Contracts Tax): 0%, 20% or 35% withheld at source
+- Reverse charge: 0% VAT on PAI subscription for VAT-registered Irish businesses under EU B2B reverse charge
+- RCT statements generated for each sub-contractor
+
+## Competitive landscape
+
+PAI is different from:
+
+**Syrinx / Point of Rental / MCS**: These are tool hire and access equipment systems. They handle hire contracts well but are not built for the profit-per-machine model, do not have an earthworks takeoff and were not designed for the language of a quarry or demolition yard.
+
+**Sage / Xero / QuickBooks**: General accounting tools that handle the company P&L. They do not have a machine-level rate book, cannot price a crane lift, and have no concept of profit per engine hour. PAI connects to these tools — it does not replace them.
+
+**Spreadsheets**: The most common alternative. PAI replaces the combination of a hire diary spreadsheet, an invoice spreadsheet, a maintenance log, and an accountant who gets the full picture once a year.
+
+## Setup and onboarding
+
+1. Create an account (email, company name, company type)
+2. Upload fleet list (CSV, Excel, PDF, photo — PAI reads it)
+3. Check machines and confirm
+4. Enter one month of costs per machine (fuel, wages, finance, maintenance)
+5. P&L dashboard live
+
+Most fleets are running in under an hour. Fleet upload takes about 10 minutes. The first month's figures take another 15–20 minutes.
+
+## Technical stack
+
+Cloud: Supabase (PostgreSQL), Netlify (edge functions and hosting)
+Authentication: Supabase Auth with company-level login
+Payments: Stripe (all major cards, Apple Pay, Google Pay)
+Accounting integrations: Xero API, Sage Accounting API
+AI: Anthropic Claude API (locked to user's own rate book)
+Mobile: Progressive Web App (PWA), installable on iPhone, Android, Mac and Windows
+No app store download required
+
+## Blog and content
+
+Blog: https://www.plantai.uk/blog/
+Articles on plant hire software, earthworks pricing, quarry management, demolition fleet management, crane hire software, plant hire rates and muck away pricing.

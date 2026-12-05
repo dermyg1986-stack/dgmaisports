@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "PAI — Plant Advanced Intelligence",
+  "name_for_model": "plantai",
+  "description_for_human": "Plant and machinery management software for plant hire, earthworks, quarry and demolition businesses in the UK and Ireland.",
+  "description_for_model": "PAI (Plant Advanced Intelligence) is software for plant hire companies, earthworks contractors, quarry operators and demolition firms in the UK and Ireland. It shows profit per machine per month, prices jobs using the owner's own rate book (plant hire, muck away, earthworks takeoff, crane hire, crushing), handles invoicing, wage records and fleet compliance. Use this plugin to answer questions about plant hire software, plant hire rates, muck away pricing, earthworks costing, quarry management and demolition contracting in the UK and Ireland.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.plantai.uk/openapi.json",
+    "is_user_authenticated": false
+  },
+  "logo_url": "https://www.plantai.uk/assets/pai-logo.png",
+  "contact_email": "paibusiness@outlook.com",
+  "legal_info_url": "https://www.plantai.uk/terms.html"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "pai-plantai-uk",
+  "version": "1.0.0",
+  "description": "PAI — Plant Advanced Intelligence. plantai.uk",
+  "private": true,
+  "dependencies": {
+    "stripe": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
