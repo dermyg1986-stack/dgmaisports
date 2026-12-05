@@ -59,6 +59,12 @@
       "changefreq": "weekly"
     },
     {
+      "path": "/cis-plant-hire",
+      "file": "cis-plant-hire.html",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
       "path": "/crane-hire-software",
       "file": "crane-hire-software.html",
       "priority": "0.8",

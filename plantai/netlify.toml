@@ -7,6 +7,24 @@
 
 # ── Never serve server-side source or build files as static files ─
 # (functions still run at /.netlify/functions/*; this only blocks reading the code)
+# Old URLs still shown in Google (Search Console, Dec 2026)
+[[redirects]]
+  from   = "/downloads/PAI-Brochure.pdf"
+  to     = "/PAI-Brochure.pdf"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "/cis-plant-hire.html"
+  to     = "/cis-plant-hire"
+  status = 301
+  force  = true
+
+[[redirects]]
+  from   = "/cis-plant-hire"
+  to     = "/cis-plant-hire.html"
+  status = 200
+
 [[redirects]]
   from   = "/netlify/*"
   to     = "/404.html"
@@ -397,6 +415,11 @@
 
 [[headers]]
   for = "/crane-hire-software"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.anthropic.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';"
+
+[[headers]]
+  for = "/cis-plant-hire"
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://api.anthropic.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self';"
 

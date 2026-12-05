@@ -98,7 +98,7 @@ Rules you must follow:
   at least one list or table, a "Key points" H2 near the end with 4-6 bullets.
 - 1,100-1,600 words in body_html. 4-6 FAQs, each answer 2-4 sentences, self-contained.
 - Internal links: link 1-3 of these where relevant: /plant-hire-software, /plant-hire-rates,
-  /muck-away-pricing, /crane-hire-software, /quarry-management-software, /demolition-software,
+  /muck-away-pricing, /cis-plant-hire, /crane-hire-software, /quarry-management-software, /demolition-software,
   /ireland, /#pricing — and existing posts listed below.
 - Social copy: LinkedIn 120-200 words, professional, ends with the post URL placeholder {URL};
   Facebook 60-110 words, premium and confident, lead with PAI's strongest relevant USP
