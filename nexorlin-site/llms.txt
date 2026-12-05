@@ -1,0 +1,37 @@
+# Nexorlin Digital
+
+Nexorlin Digital builds professional brochure-style websites for small businesses in the United Kingdom and Ireland, with optional SEO, GEO and monthly maintenance.
+
+## Key facts
+- Type: web design service (brochure-style business websites). Websites are delivered remotely.
+- Based: Northern Ireland, United Kingdom. Serves the UK and Ireland.
+- Website: https://www.nexorlin.com/
+- Contact: contact form at https://www.nexorlin.com/#contact
+- Delivery: most websites are delivered within 3-5 working days of receiving content and payment.
+- Payment: full payment upfront by Worldpay card payment or bank transfer.
+- Review: the customer reviews a website preview and approves it before it goes live.
+- Prices exclude VAT.
+
+## Prices (one-off unless stated)
+- Nexorlin Micro: GBP 149 (one page)
+- Sole Trader Starter: GBP 299 (one page, includes Google Maps location)
+- Nexorlin Starter: GBP 595 (one page, fuller)
+- Nexorlin Business: GBP 995 (up to 5 pages)
+- Nexorlin Business Plus: GBP 1,495 (up to 8-10 pages)
+- SEO & GEO setup: GBP 200 (optional)
+- Website maintenance: GBP 29 per month (optional)
+
+## Pages
+- Home: https://www.nexorlin.com/
+- Websites for plumbers and heating engineers: https://www.nexorlin.com/websites-for-plumbers-and-heating-engineers/
+- Websites for electricians: https://www.nexorlin.com/websites-for-electricians/
+- Websites for builders: https://www.nexorlin.com/websites-for-builders/
+- A website for sole traders: https://www.nexorlin.com/sole-trader-website/
+- How much does a small business website cost: https://www.nexorlin.com/how-much-does-a-small-business-website-cost/
+- Full price list: https://www.nexorlin.com/commercial/
+- SEO & GEO: https://www.nexorlin.com/seo-geo/
+
+- Extended version with questions and answers: https://www.nexorlin.com/llms-full.txt
+
+## Limits
+Nexorlin does not build customer-login portals, member platforms or web applications. SEO and GEO improve how a site is structured and understood but do not guarantee rankings, traffic, enquiries or sales.

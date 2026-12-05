@@ -1,0 +1,11 @@
+/* TEAM */
+Business: Nexorlin Digital
+Site: https://www.nexorlin.com/
+Location: Northern Ireland, United Kingdom
+Serves: United Kingdom and Ireland
+
+/* SITE */
+Last update: 2026/11/30
+Language: English (en-GB)
+Standards: HTML5, CSS3, JSON-LD (schema.org)
+Hosting: Netlify
