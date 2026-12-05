@@ -1,0 +1,66 @@
+# PAI daily blog topic queue: one topic per line, used top to bottom.
+# Format:  primary keyword | working question the post must answer
+# A line is skipped once a post exists for it (tracked in published.json).
+# When the queue runs out, the generator asks Claude to propose a fresh
+# topic that doesn't overlap any published post.
+# Edit freely: add, reorder or delete lines.
+20 tonne excavator hire rates UK | How much does it cost to hire a 20 tonne excavator in the UK in 2026?
+how to work out machine utilisation | How do you calculate plant utilisation, and what is a good utilisation rate?
+profit per machine | How do you work out the profit each machine in a plant fleet makes per month?
+operated vs self drive plant hire | Operated or self-drive plant hire: which earns a hire company more?
+plant hire day rate calculator | How do you set a day rate for a machine so it actually makes money?
+muck away cost per load UK | What does a muck away load cost in the UK, and what drives the price?
+tipping charges inert waste UK | How much are inert and non-hazardous tipping charges in the UK?
+landfill tax 2026 construction | How does landfill tax affect muck away and earthworks prices?
+LOLER inspection plant | What are LOLER inspections, how often are they needed, and what do they cost a fleet?
+PUWER plant hire | What does PUWER mean for a plant hire company in practice?
+plant hire contract CPA | What is the CPA Model Conditions for plant hire and why does it matter?
+off hire procedure | What is a good off-hire procedure that stops hire charges leaking?
+plant hire invoicing | How should a plant hire company invoice to get paid faster?
+CIS for plant hire | Does CIS apply to plant hire, and when does it apply to operated hire?
+VAT on plant hire Ireland | How does VAT on plant hire work in the Republic of Ireland?
+RCT Ireland plant hire | How does Relevant Contracts Tax (RCT) affect plant hire in Ireland?
+red diesel rules construction | What are the red diesel rules for construction plant since the 2022 changes?
+fuel cost per engine hour | How do you work out fuel cost per engine hour for an excavator?
+excavator depreciation | How fast does an excavator depreciate and how should you account for it?
+buy or hire an excavator | Should a groundworks contractor buy or hire an excavator?
+machine finance vs cash | Is it better to finance plant machinery or buy with cash?
+cost of an idle machine | What does an idle machine really cost a plant hire business each week?
+dumper hire rates UK | How much does dumper hire cost in the UK?
+telehandler hire cost | How much does telehandler hire cost per week in the UK?
+crane hire rates UK | How much does crane hire cost in the UK and how are lifts priced?
+contract lift vs crane hire | What is the difference between a contract lift and CPA crane hire?
+low loader charges | How much does a low loader plant move cost in the UK?
+earthworks cut and fill calculation | How do you calculate cut and fill volumes for an earthworks job?
+bulk factor soil | What bulk factors should you use for clay, sand, rock and made ground?
+haulage cycle time calculation | How do you work out wagon cycle times for muck away?
+topsoil strip pricing | How do you price a topsoil strip per square metre?
+quarry cost per tonne | How do small quarries work out their cost per tonne?
+crushing and screening hire rates | How much does mobile crushing and screening cost per tonne?
+aggregates levy UK | How does the UK aggregates levy work for quarry operators?
+demolition plant costs | How do demolition contractors cost their plant on a job?
+demolition waste recycling rates | What recycling rates do demolition contractors achieve, and how are they priced?
+plant maintenance schedule | What does a sensible plant maintenance schedule look like for a small fleet?
+telematics for small fleets | Is telematics worth it for a plant fleet of under 20 machines?
+plant hire software vs spreadsheets | When should a plant hire company move from spreadsheets to software?
+plant hire software Ireland | What should an Irish plant hire company look for in software?
+plant register template | What should a plant register include?
+machine running costs | What are the real running costs of a 13 tonne excavator?
+operator wages plant hire | How much do plant operators earn in the UK and Ireland, and how do you cost them?
+plant hire insurance | What insurance does a plant hire business need?
+plant theft prevention | How can plant hire companies reduce machine theft?
+quoting groundworks jobs | How do you quote a groundworks job without losing money?
+plant hire cash flow | How do plant hire companies manage cash flow through quiet months?
+late payment construction UK | What can plant hire firms do about late payment from contractors?
+plant hire KPIs | What KPIs should a plant hire owner check every month?
+excavator attachments hire | How should you charge for excavator attachments on hire?
+breakdown on hire | Who pays when a hired machine breaks down on site?
+minimum hire period | Should plant hire companies charge a minimum hire period?
+weekend and overtime hire rates | How should overtime and weekend work be charged on operated hire?
+plant hire pricing strategy | How do you raise plant hire rates without losing customers?
+fleet replacement planning | When is the right time to replace a machine in your fleet?
+second hand excavator value | How do you value a used excavator when selling or trading in?
+AI for plant hire | How can AI actually help a plant hire business day to day?
+owner operator excavator business | How much can an owner-operator with one excavator earn?
+starting a plant hire business | What does it cost to start a plant hire business in the UK?
+plant hire Northern Ireland | What should plant hire customers in Northern Ireland know about rates and VAT?

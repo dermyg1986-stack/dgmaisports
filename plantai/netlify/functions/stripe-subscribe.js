@@ -60,12 +60,29 @@ async function stripe(path, params) {
   return data;
 }
 
+// Ties the checkout to the signed-in PAI account, so the webhook activates exactly that account
+// (never "whatever account has this email").
+async function accountFor(token) {
+  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_KEY;
+  if (!token || !url || !key) return null;
+  try {
+    const u = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: `Bearer ${token}` } });
+    if (!u.ok) return null;
+    const user = await u.json();
+    if (!user || !user.id) return null;
+    const r = await fetch(`${url}/rest/v1/companies?auth_user_id=eq.${encodeURIComponent(user.id)}&select=id,email&limit=1`,
+      { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    const rows = r.ok ? await r.json() : [];
+    return rows[0] ? { id: rows[0].id, email: rows[0].email || user.email } : null;
+  } catch (e) { return null; }
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: corsHeaders, body: '' };
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers: corsHeaders, body: 'Method Not Allowed' };
 
-  let plan, email, company, name, country;
-  try { ({ plan, email, company, name, country } = JSON.parse(event.body)); }
+  let plan, email, company, name, country, token;
+  try { ({ plan, email, company, name, country, token } = JSON.parse(event.body)); }
   catch { return { statusCode: 400, headers: corsHeaders, body: JSON.stringify({ error: 'Invalid request' }) }; }
 
   const planKey = (plan || '').toLowerCase().trim();
@@ -84,6 +101,9 @@ exports.handler = async (event) => {
     console.error('PAI Stripe: missing env var ' + (isIE ? PLAN_ENV_KEYS_EUR[planKey] + ' (and GBP fallback)' : PLAN_ENV_KEYS[planKey]));
     return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ error: 'That plan is not available right now. Please email paibusiness@outlook.com.' }) };
   }
+
+  const acct = await accountFor(token);
+  if (acct && acct.email) email = acct.email;
 
   try {
     const params = {
@@ -108,10 +128,14 @@ exports.handler = async (event) => {
       'subscription_data[metadata][plan]': planKey,
       'subscription_data[metadata][email]': email,
     };
+    if (acct) {
+      params.client_reference_id = String(acct.id);
+      params['subscription_data[metadata][company_id]'] = String(acct.id);
+    }
     const session = await stripe('checkout/sessions', params);
     return { statusCode: 200, headers: corsHeaders, body: JSON.stringify({ url: session.url, id: session.id }) };
   } catch (e) {
     console.error('PAI Stripe error:', e.message);
-    return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ error: 'Card checkout error: ' + (e.message || 'unknown') + ' — please email paibusiness@outlook.com.' }) };
+    return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ error: 'Card checkout could not start — please try again or email paibusiness@outlook.com.' }) };
   }
 };

@@ -89,7 +89,7 @@ exports.handler = async (event) => {
       console.log(`PAI: Subscription activated — ${email} on ${plan} (${company}) sub: ${subId} contact: ${contactName}`);
       try {
         // Find the company by subscription ID first, else by email
-        let comps = await sbGet(`companies?paypal_subscription_id=eq.${subId}&select=id`);
+        let comps = await sbGet(`companies?paypal_subscription_id=eq.${encodeURIComponent(subId)}&select=id`);
         if (!(Array.isArray(comps) && comps[0]) && email) {
           comps = await sbGet(`companies?email=eq.${encodeURIComponent(email)}&select=id`);
         }
@@ -106,14 +106,14 @@ exports.handler = async (event) => {
     case 'BILLING.SUBSCRIPTION.CANCELLED': {
       const subId = data.id;
       console.log(`PAI: Subscription cancelled — ${subId}`);
-      // TODO: set companies.status = 'cancelled'
+      if (subId) await sbPatch(`companies?paypal_subscription_id=eq.${encodeURIComponent(subId)}`, { plan_status: 'cancelled' });
       break;
     }
 
     case 'BILLING.SUBSCRIPTION.SUSPENDED': {
       const subId = data.id;
       console.log(`PAI: Subscription suspended (payment failed) — ${subId}`);
-      // TODO: set companies.status = 'suspended'
+      if (subId) await sbPatch(`companies?paypal_subscription_id=eq.${encodeURIComponent(subId)}`, { plan_status: 'suspended' });
       break;
     }
 
@@ -126,7 +126,7 @@ exports.handler = async (event) => {
       try {
         const subId = data.billing_agreement_id;
         if (subId) {
-          const comps = await sbGet(`companies?paypal_subscription_id=eq.${subId}&select=id`);
+          const comps = await sbGet(`companies?paypal_subscription_id=eq.${encodeURIComponent(subId)}&select=id`);
           if (Array.isArray(comps) && comps[0]) {
             await sbPatch(`companies?id=eq.${comps[0].id}`, {
               plan_status: 'active',
@@ -144,7 +144,8 @@ exports.handler = async (event) => {
 
     case 'PAYMENT.SALE.DENIED': {
       console.log(`PAI: Payment denied — ${data.id}`);
-      // TODO: alert + suspend
+      const subId = data.billing_agreement_id;
+      if (subId) await sbPatch(`companies?paypal_subscription_id=eq.${encodeURIComponent(subId)}`, { plan_status: 'past_due' });
       break;
     }
 

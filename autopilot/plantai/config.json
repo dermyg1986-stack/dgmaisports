@@ -1,0 +1,229 @@
+{
+  "site": "https://www.plantai.uk",
+  "host": "www.plantai.uk",
+  "name": "PAI — Plant Advanced Intelligence",
+  "short": "PAI",
+  "author": {
+    "type": "Organization",
+    "name": "PAI Editorial Team"
+  },
+  "indexnow_key": "pai-plantai-indexnow-2026",
+  "indexnow_key_location": "https://www.plantai.uk/indexnow-key.txt",
+  "private_paths": [
+    "/dashboard.html",
+    "/admin.html",
+    "/login.html",
+    "/.netlify/",
+    "/app/",
+    "/netlify/"
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "hreflang": {
+        "en-GB": "/",
+        "en-IE": "/ireland",
+        "x-default": "/"
+      }
+    },
+    {
+      "path": "/ireland",
+      "file": "ireland.html",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "hreflang": {
+        "en-IE": "/ireland",
+        "en-GB": "/",
+        "x-default": "/"
+      }
+    },
+    {
+      "path": "/plant-hire-software",
+      "file": "plant-hire-software.html",
+      "priority": "0.9",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/plant-hire-rates",
+      "file": "plant-hire-rates.html",
+      "priority": "0.9",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/muck-away-pricing",
+      "file": "muck-away-pricing.html",
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/crane-hire-software",
+      "file": "crane-hire-software.html",
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/quarry-management-software",
+      "file": "quarry-management-software.html",
+      "priority": "0.8",
+      "changefreq": "weekly"
+    },
+    {
+      "path": "/demolition-software",
+      "file": "demolition-software.html",
+      "priority": "0.8",
+      "changefreq": "weekly"
+    }
+  ],
+  "crawlers": [
+    {
+      "group": "Openai",
+      "agents": [
+        "GPTBot",
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "OAI-AdsBot"
+      ]
+    },
+    {
+      "group": "Anthropic",
+      "agents": [
+        "ClaudeBot",
+        "Claude-User",
+        "Claude-SearchBot",
+        "Claude-Web",
+        "Claude-Agent",
+        "anthropic-ai"
+      ]
+    },
+    {
+      "group": "Google",
+      "agents": [
+        "Googlebot",
+        "Googlebot-Image",
+        "Google-Extended",
+        "GoogleOther",
+        "Google-CloudVertexBot",
+        "Google-Agent",
+        "Google-GeminiNotebook",
+        "Gemini-Deep-Research",
+        "Google-InspectionTool",
+        "Storebot-Google"
+      ]
+    },
+    {
+      "group": "Meta",
+      "agents": [
+        "Meta-ExternalAgent",
+        "Meta-ExternalFetcher",
+        "Meta-WebIndexer",
+        "Meta-ExternalAds",
+        "FacebookBot",
+        "facebookexternalhit"
+      ]
+    },
+    {
+      "group": "Microsoft",
+      "agents": [
+        "Bingbot",
+        "BingPreview",
+        "msnbot"
+      ]
+    },
+    {
+      "group": "Perplexity",
+      "agents": [
+        "PerplexityBot",
+        "Perplexity-User"
+      ]
+    },
+    {
+      "group": "Apple",
+      "agents": [
+        "Applebot",
+        "Applebot-Extended"
+      ]
+    },
+    {
+      "group": "Amazon",
+      "agents": [
+        "Amazonbot",
+        "Amzn-SearchBot",
+        "Amzn-User"
+      ]
+    },
+    {
+      "group": "Mistral",
+      "agents": [
+        "MistralBot",
+        "MistralAI-User",
+        "MistralAI-Index",
+        "MistralAI-Training"
+      ]
+    },
+    {
+      "group": "Cohere",
+      "agents": [
+        "cohere-ai",
+        "cohere-training-data-crawler"
+      ]
+    },
+    {
+      "group": "Exa",
+      "agents": [
+        "ExaSearchBot",
+        "ExaUser",
+        "ExaSearchBot-Images"
+      ]
+    },
+    {
+      "group": "Other AI & search",
+      "agents": [
+        "DuckDuckBot",
+        "DuckAssistBot",
+        "YouBot",
+        "CCBot",
+        "Bytespider",
+        "AI2Bot",
+        "Diffbot",
+        "PetalBot",
+        "YandexBot",
+        "Bravebot",
+        "Timpibot",
+        "Kagibot",
+        "GrokBot-LinkPreview",
+        "Webzio",
+        "ICC-Crawler",
+        "Reflectionbot",
+        "ElevenlabsCrawler",
+        "DeepSeekBot",
+        "QualifiedBot",
+        "Andibot",
+        "LinerBot",
+        "Cotoyogi",
+        "Brightbot",
+        "TavilyBot",
+        "PhindBot",
+        "KangarooBot"
+      ]
+    }
+  ],
+  "social_crawlers": [
+    "Twitterbot",
+    "LinkedInBot",
+    "Slackbot-LinkExpanding",
+    "WhatsApp",
+    "Pinterestbot"
+  ],
+  "ai_check_agents": {
+    "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+    "OAI-SearchBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
+    "ClaudeBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+    "PerplexityBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+    "Googlebot": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Bingbot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/131.0.0.0 Safari/537.36",
+    "Applebot": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)"
+  }
+}

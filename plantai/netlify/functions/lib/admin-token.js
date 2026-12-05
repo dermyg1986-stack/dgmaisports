@@ -21,7 +21,13 @@ function checkSigned(token) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-// Accepts a signed admin token, or a Supabase session token that belongs to ADMIN_EMAIL.
+// Accepts a signed admin token, or a Supabase session whose user is ADMIN_EMAIL AND has
+// app_metadata.role = "admin" (set in the Supabase dashboard; users cannot set app_metadata themselves).
+// Email alone is never enough: anyone could register that address.
+function isAdminUser(u) {
+  return !!(u && u.app_metadata && u.app_metadata.role === 'admin');
+}
+
 async function isAdmin(token) {
   if (!token) return false;
   if (checkSigned(token)) return true;
@@ -32,8 +38,8 @@ async function isAdmin(token) {
     const r = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: `Bearer ${token}` } });
     if (!r.ok) return false;
     const u = await r.json();
-    return (u.email || '').toLowerCase() === adminEmail;
+    return (u.email || '').toLowerCase() === adminEmail && isAdminUser(u);
   } catch (e) { return false; }
 }
 
-module.exports = { issue, checkSigned, isAdmin };
+module.exports = { issue, checkSigned, isAdmin, isAdminUser };

@@ -120,3 +120,15 @@ A: Most fleets are loaded in about 10 minutes. Upload your existing fleet list a
 
 Q: What machines does PAI cover?
 A: PAI covers every class of plant and machinery: excavators from 1 tonne to 100 tonne, dozers, loading shovels, ADTs, crushers, screeners, HGV tippers, mobile cranes from 20 tonne to 1,000 tonne+, crawler cranes, tower cranes and lorry loaders.
+
+<!-- AUTOPILOT:BLOG:START -->
+## Blog: answers to common plant hire questions
+
+- [Quarry management software — what small operators actually need](https://www.plantai.uk/blog/quarry-management-software): Quarry management software for small to medium operators. Machine P&L per crusher and screen, contract crushing pricing, tonnage records and maintenance. PAI from £199/month.
+- [Plant hire software UK — what to actually look for in 2026](https://www.plantai.uk/blog/plant-hire-software-uk): Most plant hire software was built for tool hire. Here is what genuinely useful plant hire software must do — and why PAI is different. Plans from £29/month.
+- [Plant hire management software — running a fleet properly in 2026](https://www.plantai.uk/blog/plant-hire-management-software): Profit per machine, utilisation tracking, maintenance alerts and PAI Pulse. How proper plant hire management software changes how you run a fleet. Plans from £59/month.
+- [Earthworks software UK — pricing muck shifts, takeoffs and haulage properly](https://www.plantai.uk/blog/earthworks-software-uk): Cut and fill, bulk factor, cycle times and muck away pricing — the numbers that make or break an earthworks price. PAI earthworks software from £99/month.
+- [Demolition fleet management software — controlling plant costs on live sites](https://www.plantai.uk/blog/demolition-fleet-management): Demolition fleet management software for UK and Ireland contractors. Machine P&L, LOLER compliance, plant tracking on live sites, insurance alerts. PAI from £349/month.
+
+RSS: https://www.plantai.uk/blog/feed.xml
+<!-- AUTOPILOT:BLOG:END -->

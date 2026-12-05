@@ -1,0 +1,97 @@
+# PAI (plantai.uk) SEO / GEO / AEO + social autopilot.
+# Every day: write one blog post with Claude, queue + render the Facebook/Instagram post,
+# rebuild robots/sitemaps/RSS/llms.txt, gate on the SEO check, deploy to Netlify,
+# publish to Facebook + Instagram, then verify the live site as AI and search crawlers.
+#
+# Secrets (repo Settings -> Secrets and variables -> Actions):
+#   ANTHROPIC_API_KEY        required for the daily blog post
+#   NETLIFY_AUTH_TOKEN       required to deploy
+#   NETLIFY_SITE_ID_PLANTAI  required to deploy (the PlantAI Netlify site ID)
+#   META_PAGE_ID, META_PAGE_TOKEN, META_IG_USER_ID   optional: direct Facebook + Instagram posting
+#   SOCIAL_WEBHOOK_URL       optional: Zapier / Make / Buffer webhook instead of (or as well as) Meta
+name: plantai-autopilot
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # 06:23 UTC daily
+  workflow_dispatch:
+    inputs:
+      skip_post:
+        description: "Skip writing a blog post (rebuild, deploy and social only)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: plantai-autopilot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install tools
+        run: |
+          pip install --quiet "anthropic>=0.70"
+          npm install --no-save --silent playwright
+          npx playwright install --with-deps chromium
+          (cd plantai && npm install --omit=dev --silent)
+
+      - name: Write today's blog post
+        if: ${{ !inputs.skip_post }}
+        continue-on-error: true   # a failed post must not stop social posting or the rebuild
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 autopilot/plantai/generate_post.py
+
+      - name: Render social images
+        run: node autopilot/plantai/render_social_images.js
+
+      - name: Rebuild robots, sitemaps, RSS, llms.txt, blog index
+        run: python3 autopilot/plantai/build_meta.py
+
+      - name: SEO gate
+        run: python3 autopilot/plantai/seo_check.py
+
+      - name: Commit
+        run: |
+          git config user.name "pai-autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add plantai autopilot/plantai
+          git diff --cached --quiet || git commit -m "autopilot: $(date -u +%F) post, social and SEO files"
+          git push
+
+      - name: Deploy to Netlify (production)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_PLANTAI }}
+        run: npx --yes netlify-cli@17 deploy --prod --dir plantai --functions plantai/netlify/functions --message "autopilot $(date -u +%F)"
+
+      - name: Publish Facebook + Instagram
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+        run: |
+          python3 autopilot/plantai/post_social.py
+          git add autopilot/plantai/social/posted.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "autopilot: social posted $(date -u +%F)" && git push)
+
+      - name: Live check as AI + search crawlers
+        run: python3 autopilot/plantai/seo_check.py --live

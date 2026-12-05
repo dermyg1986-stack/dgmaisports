@@ -44,6 +44,26 @@ body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-ser
 .adm-nav.active{color:var(--text);background:rgba(240,39,60,.08);border-left-color:var(--red)}
 .adm-nav-icon{font-size:16px;flex-shrink:0}
 .adm-main{flex:1;padding:28px;overflow-y:auto}
+.crm-pkgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.crm-pkg{text-align:left;background:var(--bg,#0a0d10);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px}
+.crm-pkg span{color:var(--red);font-weight:800;font-size:12px}.crm-pkg em{font-style:normal;font-size:11px;color:var(--muted)}
+.crm-chip{font-size:12px}
+.crm-pkg.on,.crm-chip.on{border-color:var(--red);color:var(--text)}
+.crm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.crm-bar>div{display:flex;flex-wrap:wrap;gap:6px}
+.crm-bar input,.crm-camp select,.crm-full input,.crm-full textarea,.crm-date{background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit;font-size:16px}
+.crm-bar input{flex:1;min-width:200px}.crm-date{font-size:12px;padding:5px 6px}
+.crm-sub{font-size:11px;color:var(--muted)}.crm-note{max-width:220px;font-size:12px}
+.crm-camp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.crm-camp label,.crm-full{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px}
+.crm-full textarea{text-transform:none;resize:vertical}
+a.btn-ghost-sm{text-decoration:none;display:inline-block}
+.crm-social{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.crm-post{display:grid;grid-template-columns:96px 1fr;gap:12px;border:1px solid var(--border);border-radius:10px;padding:10px}
+.crm-post img{width:96px;border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+.crm-post pre{white-space:pre-wrap;font:inherit;font-size:12px;color:var(--muted);margin:6px 0}
+.crm-post summary{cursor:pointer;font-size:12px;margin-top:6px}
+@media(max-width:760px){.crm-camp{grid-template-columns:1fr}}
 .adm-view{display:none}
 .adm-view.active{display:block}
 .adm-page-title{font-size:22px;font-weight:800;margin-bottom:4px}
@@ -181,6 +201,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button class="adm-nav" onclick="openMyPlatform()"><span class="adm-nav-icon">🚜</span>Open Platform</button>
       <button class="adm-nav" onclick="showView('visits',this)"><span class="adm-nav-icon">📈</span>Website visits</button>
       <button class="adm-nav" onclick="showView('trials',this)"><span class="adm-nav-icon">⏱️</span>Trials</button>
+      <button class="adm-nav" onclick="showView('crm',this)"><span class="adm-nav-icon">🤝</span>CRM &amp; Marketing</button>
       <button class="adm-nav" onclick="showView('revenue',this)"><span class="adm-nav-icon">💷</span>Revenue</button>
 
       <button class="adm-nav" onclick="showView('settings',this)"><span class="adm-nav-icon">⚙️</span>Platform Settings</button>
@@ -189,7 +210,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <!-- Main -->
     <div class="adm-main">
       <div class="adm-mnav">
-        <button onclick="showView('dashboard')">Dashboard</button><button onclick="showView('visits')">Website visits</button><button onclick="showView('accounts')">Accounts</button><button onclick="showView('trials')">Trials</button><button onclick="showView('revenue')">Revenue</button><button onclick="showView('settings')">Settings</button>
+        <button onclick="showView('dashboard')">Dashboard</button><button onclick="showView('visits')">Website visits</button><button onclick="showView('accounts')">Accounts</button><button onclick="showView('trials')">Trials</button><button onclick="showView('crm')">CRM</button><button onclick="showView('revenue')">Revenue</button><button onclick="showView('settings')">Settings</button>
       </div>
 
       <!-- DASHBOARD -->
@@ -325,6 +346,13 @@ tr:hover td{background:rgba(255,255,255,.02)}
         </div>
       </div>
 
+      <!-- CRM & MARKETING -->
+      <div class="adm-view" id="view-crm">
+        <div class="adm-page-title">CRM &amp; Marketing</div>
+        <div class="adm-page-sub">Every customer on every package — pipeline, follow-ups, email campaigns and the Facebook / Instagram calendar</div>
+        <div id="crm-root"><div class="panel" style="color:var(--muted)">Loading accounts…</div></div>
+      </div>
+
       <!-- REVENUE -->
       <div class="adm-view" id="view-revenue">
         <div class="adm-page-title">Revenue</div>
@@ -374,6 +402,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </div>
 
 <script>
+// Escape anything that came from a customer before it goes into HTML (stops stored XSS)
+function esc(v){ return v==null?'':String(v).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c])); }
+
 const ADMIN_EMAIL = 'paibusiness@outlook.com'; // display only — password verified server-side
 
 const IDX_KEY     = 'pai_accounts_index';
@@ -400,7 +431,6 @@ async function adminLogin(){
     if(d.success){
       localStorage.setItem('pai_admin_session','1');
       if(d.token) localStorage.setItem('pai_admin_token', d.token);
-      try{ sessionStorage.setItem('pai_admin_pw', pass); }catch(e){}
       document.getElementById('login-screen').style.display='none';
       document.getElementById('adm-shell').style.display='flex';
       loadAdminData();
@@ -432,6 +462,7 @@ function showView(id, btn){
   if(!btn) btn=document.querySelector('.adm-nav[onclick*="\''+id+'\'"]');
   if(btn) btn.classList.add('active');
   if(id==='visits') setTimeout(()=>{ vzChart(); vzLoad(true); },0);
+  if(id==='crm' && window.crmRender) crmRender();
 }
 
 function getAccounts(){
@@ -485,7 +516,7 @@ function editAcct(companyId){
     '<select id="'+id+'" style="width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:15px;font-family:inherit">'+
     opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';
   const inp = (id,label,val,type) => '<div style="margin-bottom:13px"><label style="display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">'+label+'</label>'+
-    '<input id="'+id+'" type="'+(type||'number')+'" value="'+(val!=null?val:(type?'':'0'))+'" style="width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:15px;font-family:inherit"></div>';
+    '<input id="'+id+'" type="'+(type||'number')+'" value="'+esc(val!=null?val:(type?'':'0'))+'" style="width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:15px;font-family:inherit"></div>';
 
   const ov = document.getElementById('adm-modal') || (function(){
     const d = document.createElement('div');
@@ -498,9 +529,9 @@ function editAcct(companyId){
 
   ov.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:420px;width:100%" onclick="event.stopPropagation()">'+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">'+
-    '<h2 style="font-size:17px;font-weight:700">'+(c.name||'Account')+'</h2>'+
+    '<h2 style="font-size:17px;font-weight:700">'+esc(c.name||'Account')+'</h2>'+
     '<button onclick="document.getElementById(\'adm-modal\').style.display=\'none\'" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1">✕</button></div>'+
-    '<p style="font-size:12px;color:var(--muted);margin-bottom:18px">'+(c.email||'')+'</p>'+
+    '<p style="font-size:12px;color:var(--muted);margin-bottom:18px">'+esc(c.email||'')+'</p>'+
     inp('ea-name','Company name',c.name||'','text')+
     inp('ea-contact','Contact name',c.contact_name||'','text')+
     sel('ea-country','Country (sets £ / €)',[['GB','United Kingdom (£)'],['IE','Ireland (€)']], c.country||'GB')+
@@ -751,13 +782,14 @@ async function loadAdminData(){
         vat: c.vat_number_ie || c.vat_number || '',
         contactName: c.contact_name || '', phone: c.phone || '',
         address: [c.address_line1,c.address_line2,c.city,c.county,c.postcode].filter(Boolean).join(', '),
-        paypalSub: c.paypal_subscription_id || '', stripeSub: c.stripe_subscription_id || '', stripeCust: c.stripe_customer || '',
-        provider: c.stripe_subscription_id ? 'Stripe' : (c.paypal_subscription_id ? 'PayPal' : '—')
+        paypalSub: c.paypal_subscription_id || '', stripeSub: c.stripe_subscription_id || c.stripe_subscription || '', stripeCust: c.stripe_customer || '',
+        provider: (c.stripe_subscription_id || c.stripe_subscription) ? 'Stripe' : (c.paypal_subscription_id ? 'PayPal' : '—')
       });
     }
   });
   window._adminAccounts = merged;
   renderAdminData(merged);
+  if(window.crmRender) crmRender();
   loadEnvStatus();
   vzStart();
 }
@@ -812,21 +844,21 @@ function renderAdminData(accounts){
   } else {
     tbody.innerHTML = accounts.map(a=>`
       <tr>
-        <td><strong>${a.company||'—'}</strong>${a.address?`<div style=\'font-size:10px;color:var(--muted);margin-top:2px\'>${a.address}</div>`:''}</td>
-        <td>${a.contactName||'<span style=\'color:var(--muted)\'>—</span>'}</td>
-        <td>${a.email||'—'}</td>
-        <td>${a.phone||'<span style=\'color:var(--muted)\'>—</span>'}</td>
-        <td style="text-transform:capitalize">${a.plan||'—'}</td>
-        <td><span class="badge ${a.planStatus==='active'?'badge-green':a.planStatus==='trial'?'badge-amber':'badge-gray'}">${a.planStatus||'—'}</span></td>
+        <td><strong>${esc(a.company)||'—'}</strong>${a.address?`<div style=\'font-size:10px;color:var(--muted);margin-top:2px\'>${esc(a.address)}</div>`:''}</td>
+        <td>${esc(a.contactName)||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td>${esc(a.email)||'—'}</td>
+        <td>${esc(a.phone)||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td style="text-transform:capitalize">${esc(a.plan)||'—'}</td>
+        <td><span class="badge ${a.planStatus==='active'?'badge-green':a.planStatus==='trial'?'badge-amber':'badge-gray'}">${esc(a.planStatus)||'—'}</span></td>
         <td>${a.provider==='Stripe'?'<span style=\'color:#635bff;font-weight:600\'>Stripe</span>':a.provider==='PayPal'?'<span style=\'color:#0070ba;font-weight:600\'>PayPal</span>':'<span style=\'color:var(--muted)\'>—</span>'}</td>
-        <td>${a.country||'GB'}</td>
-        <td style="font-family:monospace;font-size:12px">${a.vat||'<span style=\'color:var(--muted)\'>—</span>'}</td>
+        <td>${esc(a.country)||'GB'}</td>
+        <td style="font-family:monospace;font-size:12px">${esc(a.vat)||'<span style=\'color:var(--muted)\'>—</span>'}</td>
         <td>${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</td>
         <td>${a.trialEnds?new Date(a.trialEnds).toLocaleDateString('en-GB'):'—'}</td>
         <td style="text-align:right;white-space:nowrap">
-          ${a.id?`<button onclick="openInPlatform('${a.id}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Open</button>
-          <button onclick="editAcct('${a.id}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Edit</button>
-          <button onclick="deleteAcct('${a.id}','${(a.email||'').replace(/'/g,"")}')" style="padding:5px 9px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:6px;color:#e8293b;font-size:11px;cursor:pointer;font-family:inherit">Delete</button>`
+          ${a.id?`<button onclick="openInPlatform('${esc(a.id)}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Open</button>
+          <button onclick="editAcct('${esc(a.id)}')" style="padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:11px;cursor:pointer;margin-right:5px;font-family:inherit">Edit</button>
+          <button onclick="deleteAcct('${esc(a.id)}','${esc(a.email)}')" style="padding:5px 9px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:6px;color:#e8293b;font-size:11px;cursor:pointer;font-family:inherit">Delete</button>`
           :`<span style="color:var(--muted);font-size:11px;margin-right:8px">local</span><button onclick="deleteAcct('','${(a.email||'').replace(/'/g,"")}')" style="padding:5px 9px;background:transparent;border:1px solid rgba(232,41,59,.5);border-radius:6px;color:#e8293b;font-size:11px;cursor:pointer;font-family:inherit">Delete</button>`}
         </td>
       </tr>`).join('');
@@ -841,8 +873,8 @@ function renderAdminData(accounts){
       const daysLeft = a.trialEnds ? Math.ceil((new Date(a.trialEnds)-now)/(1000*60*60*24)) : '?';
       const col = daysLeft<=2?'var(--red)':daysLeft<=5?'var(--amber)':'var(--green)';
       return `<tr>
-        <td><strong>${a.company||'—'}</strong></td>
-        <td style="text-transform:capitalize">${a.plan||'—'}</td>
+        <td><strong>${esc(a.company)||'—'}</strong></td>
+        <td style="text-transform:capitalize">${esc(a.plan)||'—'}</td>
         <td>${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</td>
         <td>${a.trialEnds?new Date(a.trialEnds).toLocaleDateString('en-GB'):'—'}</td>
         <td style="color:${col};font-weight:700">${daysLeft}</td>
@@ -856,8 +888,8 @@ function renderAdminData(accounts){
   document.getElementById('activity-feed').innerHTML = recent.length ? recent.map(a=>`
     <div class="feed-item">
       <div class="feed-dot" style="background:var(--green)"></div>
-      <div style="flex:1"><div style="font-size:12px"><strong>${a.company||a.email}</strong> — signed up</div>
-      <div style="font-size:11px;color:var(--muted);text-transform:capitalize">${a.plan} plan · ${a.country||'GB'}</div></div>
+      <div style="flex:1"><div style="font-size:12px"><strong>${esc(a.company||a.email)}</strong> — signed up</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:capitalize">${esc(a.plan)} plan · ${esc(a.country)||'GB'}</div></div>
       <div class="feed-time">${a.createdAt?new Date(a.createdAt).toLocaleDateString('en-GB'):'—'}</div>
     </div>`).join('') : '<div style="font-size:13px;color:var(--muted)">No activity yet</div>';
 }
@@ -1024,5 +1056,6 @@ document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&document.getElement
 document.getElementById('a-email').focus();
 document.getElementById('today-date') && (document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));
 </script>
+<script src="/assets/admin-crm.js" defer></script>
 </body>
 </html>

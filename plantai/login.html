@@ -398,7 +398,7 @@ async function doRegister(){
     const payFn = 'stripe-subscribe';  // Stripe only
     try{
       const p = await fetch('/.netlify/functions/'+payFn,{method:'POST',headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({plan, email, company:co, name:fn+' '+ln, country})});
+        body: JSON.stringify({plan, email, company:co, name:fn+' '+ln, country, token:d.token})});
       const pd = await p.json();
       if(pd && pd.url){ window.location.href = pd.url; }
       else if(pd && pd.error){ err('r-err', pd.error); btn.disabled=false; btn.textContent='Create account →'; }

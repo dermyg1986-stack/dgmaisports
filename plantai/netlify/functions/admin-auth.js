@@ -13,6 +13,25 @@ const cors = {
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 
+const crypto = require('crypto');
+// constant-time password compare
+function safeEqual(a, b) {
+  const h = (x) => crypto.createHash('sha256').update(String(x || '')).digest();
+  return crypto.timingSafeEqual(h(a), h(b));
+}
+// Slow down guessing: a delay on every attempt, growing with recent attempts from the same IP
+// (per warm function instance; add a Netlify rate-limit rule for a hard limit).
+const attempts = new Map();
+async function throttle(event) {
+  const h = event.headers || {};
+  const ip = h['x-nf-client-connection-ip'] || h['x-forwarded-for'] || 'unknown';
+  const now = Date.now();
+  const list = (attempts.get(ip) || []).filter(t => now - t < 15 * 60 * 1000);
+  list.push(now); attempts.set(ip, list);
+  const wait = Math.min(800 * Math.max(0, list.length - 3), 8000) + 300;
+  await new Promise(r => setTimeout(r, wait));
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: cors, body: '' };
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers: cors, body: 'Method Not Allowed' };
@@ -23,12 +42,13 @@ exports.handler = async (event) => {
 
   // ── VERIFY ADMIN ──────────────────────────────────────────
   if (action === 'verify') {
-    const { email, password } = payload;
-    if (email !== ADMIN_EMAIL) {
+    const { email, password } = payload || {};
+    await throttle(event);
+    if (String(email || '').toLowerCase() !== String(ADMIN_EMAIL).toLowerCase()) {
       return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Not authorised' }) };
     }
     // 1. Env-var password — the deterministic path, checked first
-    if (ADMIN_PASS && password === ADMIN_PASS) {
+    if (ADMIN_PASS && safeEqual(password, ADMIN_PASS)) {
       return { statusCode: 200, headers: cors, body: JSON.stringify({ success: true, token: AdminToken.issue() }) };
     }
 
@@ -43,7 +63,7 @@ exports.handler = async (event) => {
         const txt = await res.text();
         let data = {};
         try { data = JSON.parse(txt); } catch { console.error('PAI admin: non-JSON from auth', res.status, txt.slice(0,150)); }
-        if (data.access_token) {
+        if (data.access_token && AdminToken.isAdminUser(data.user)) {
           return { statusCode: 200, headers: cors, body: JSON.stringify({ success: true, token: AdminToken.issue() }) };
         }
       } catch (err) {
@@ -54,14 +74,14 @@ exports.handler = async (event) => {
     // 3. Neither worked — say why, so a missing env var is obvious
     if (!ADMIN_PASS) {
       console.error('PAI admin: ADMIN_PASSWORD env var is not set');
-      return { statusCode: 500, headers: cors, body: JSON.stringify({ error: 'Admin login is not configured on the server. Set ADMIN_PASSWORD in Netlify environment variables.' }) };
+      return { statusCode: 500, headers: cors, body: JSON.stringify({ error: 'Admin login is not available.' }) };
     }
     return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Invalid credentials' }) };
   }
 
 
   // ── Every action below needs a valid admin token (signed, 12h) ──
-  if (action !== 'check-credits') {
+  if (true) { // every action below needs the admin token
     const tok = (payload || {}).token;
     if (!(await AdminToken.isAdmin(tok))) {
       return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Admin session expired — please sign in again.', relogin: true }) };
@@ -157,6 +177,7 @@ exports.handler = async (event) => {
   // ── OPEN ONE ACCOUNT (full data, admin only) ──────────────
   if (action === 'account-data') {
     const { token, companyId } = payload;
+      if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
     if (!token) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'No token' }) };
     try {
       const cRes = await fetch(`${SUPABASE_URL}/rest/v1/companies?id=eq.${companyId}&select=*`, {
@@ -183,6 +204,7 @@ exports.handler = async (event) => {
   // ── CHANGE A PLAN / ADD CREDITS (admin only) ──────────────
   if (action === 'update-account') {
     const { token, companyId, fields } = payload;
+    if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
     if (!token) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'No token' }) };
     const allowed = ['plan','plan_status','ai_credits_used','ai_credits_topup','ai_credits_monthly','trial_ends_at','name','contact_name','vat_number','vat_number_ie','phone','email','custom_price','custom_machine_limit','custom_note','country','currency','address_line1','address_line2','city','county','postcode'];
     const patch = {};
@@ -204,6 +226,7 @@ exports.handler = async (event) => {
   // ── DELETE ACCOUNT ────────────────────────────────────────
   if (action === 'delete-account') {
     const { token, companyId, email } = payload || {};
+    if (companyId && !/^[0-9a-f-]{8,64}$/i.test(String(companyId))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
     if (!token) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'No token' }) };
     if (!companyId && !email) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'companyId or email required' }) };
     try {
@@ -247,6 +270,7 @@ exports.handler = async (event) => {
   // ── ENFORCE AI CREDIT CAPS ────────────────────────────────
   if (action === 'check-credits') {
     const { companyId } = payload;
+    if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
     const PLAN_CAPS = { records:0, solo:75, starter:150, growth:300, professional:600, business:1500, enterprise:5000 };
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/companies?id=eq.${companyId}&select=plan,ai_credits_used,ai_credits_topup`, {

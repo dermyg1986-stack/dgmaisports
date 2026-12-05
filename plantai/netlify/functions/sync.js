@@ -142,7 +142,12 @@ exports.handler = async (event) => {
 
     // ── REGISTER ────────────────────────────────────────────
     if (action === 'register') {
-      const { email, password, name, company, plan, country, phone, vat, addr1, addr2, city, county, postcode } = payload;
+      const { password, name, company, plan, country, phone, vat, addr1, addr2, city, county, postcode } = payload;
+      const email = String(payload.email || '').trim().toLowerCase();
+      // the admin address can never be self-registered (it would otherwise pass email-based admin checks)
+      if (email === String(process.env.ADMIN_EMAIL || 'paibusiness@outlook.com').toLowerCase()) {
+        return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'That email address cannot be used.' }) };
+      }
       if (!phone || String(phone).replace(/\D/g,'').length < 9) { return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'A phone number with local code is required.' }) }; }
       if (!email || !password) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Email and password required' }) };
       if (password.length < 8) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Password must be at least 8 characters' }) };
@@ -351,6 +356,7 @@ exports.handler = async (event) => {
     // ── PUSH (save data to cloud) ───────────────────────────
     if (action === 'push') {
       const { token, companyId, data } = payload;
+      if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
       const userId = await verifyToken(token);
       if (!userId) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Not authorised' }) };
 
@@ -385,6 +391,7 @@ exports.handler = async (event) => {
     // ── PULL (load data from cloud) ─────────────────────────
     if (action === 'pull') {
       const { token, companyId } = payload;
+      if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
       const userId = await verifyToken(token);
       if (!userId) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Not authorised' }) };
 
@@ -401,6 +408,7 @@ exports.handler = async (event) => {
     // ── CREDITS (server-side enforcement) ───────────────────
     if (action === 'use-credit') {
       const { token, companyId } = payload;
+      if (!/^[0-9a-f-]{8,64}$/i.test(String(companyId || ''))) return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid account' }) };
       const userId = await verifyToken(token);
       if (!userId) return { statusCode: 401, headers: cors, body: JSON.stringify({ error: 'Not authorised' }) };
 

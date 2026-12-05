@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SEO_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<link rel="canonical" href="{{URL}}">
+<link rel="alternate" hreflang="en-GB" href="{{URL}}">
+<link rel="alternate" hreflang="en-IE" href="{{URL}}">
+<link rel="alternate" hreflang="x-default" href="{{URL}}">
+<link rel="alternate" type="application/rss+xml" title="PAI Blog" href="https://www.plantai.uk/blog/feed.xml">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PAI — Plant Advanced Intelligence">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="https://www.plantai.uk/og-image.jpg">
+<meta property="article:published_time" content="{{DATE}}">
+<meta property="article:modified_time" content="{{DATE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="https://www.plantai.uk/og-image.jpg">
+<script type="application/ld+json">
+{{JSON_LD}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e8293b;--bg:#0a0d10;--panel:#111827;--border:#1f2937;--text:#eef0f2;--muted:#8d9095;--font:'Inter',system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,13,16,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.nav-logo{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;color:#fff;text-decoration:none}.nav-logo span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:.9rem;font-weight:600}
+.nav-links a{color:var(--muted);text-decoration:none}.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff;padding:9px 20px;border-radius:9px;font-weight:700;font-size:.88rem;text-decoration:none}.nav-cta:hover{background:#c41f31;text-decoration:none}
+.breadcrumb{max-width:800px;margin:24px auto 0;padding:0 5%;font-size:.82rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:#fff}.breadcrumb span{opacity:.4}
+article{max-width:800px;margin:0 auto;padding:40px 5% 80px}
+.article-header{margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.article-keyword{display:inline-block;padding:4px 12px;background:rgba(232,41,59,.12);border:1px solid rgba(232,41,59,.25);border-radius:20px;font-size:.72rem;font-weight:700;color:var(--red);letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(26px,4vw,42px);font-weight:900;line-height:1.15;margin-bottom:16px;color:#fff}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.article-meta strong{color:var(--text)}
+.direct-answer{background:var(--panel);border-left:3px solid var(--red);border-radius:0 10px 10px 0;padding:16px 20px;margin:32px 0;font-size:1rem;line-height:1.65}.direct-answer strong{color:#fff}
+h2{font-size:1.4rem;font-weight:800;margin:40px 0 16px;color:#fff;line-height:1.3}
+h3{font-size:1.1rem;font-weight:700;margin:28px 0 10px;color:var(--text)}
+p{margin-bottom:18px;color:var(--muted);font-size:.97rem}p strong{color:var(--text)}
+ul,ol{margin:0 0 18px 20px;color:var(--muted);font-size:.97rem}li{margin-bottom:6px}li strong{color:var(--text)}
+.worked-example{background:var(--panel);border:1px solid #22c55e30;border-radius:12px;padding:20px 24px;margin:24px 0}
+.worked-example h4{color:#22c55e;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+.we-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:4px}
+.we-row:last-child{border-bottom:none;font-weight:700}.we-row:last-child .we-label,.we-row:last-child .we-val{color:#fff}
+.we-label{color:var(--muted);font-size:.88rem}.we-val{font-weight:600;color:var(--text);font-size:.88rem}
+.plan-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;margin:40px 0}
+.plan-box h3{margin-top:0;color:var(--red);text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;margin-bottom:16px}
+.plan-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}.plan-row:last-of-type{border-bottom:none}
+.plan-name{font-weight:700;color:#fff;font-size:.95rem}.plan-price{color:var(--red);font-weight:800}.plan-desc{color:var(--muted);font-size:.82rem;width:100%}
+.cta-block{background:linear-gradient(135deg,rgba(232,41,59,.1),rgba(232,41,59,.05));border:1px solid rgba(232,41,59,.2);border-radius:16px;padding:32px;text-align:center;margin:48px 0 0}
+.cta-block h3{font-size:1.3rem;margin-bottom:8px;color:#fff}.cta-block p{margin-bottom:20px;font-size:.95rem}
+.btn-red{display:inline-block;background:var(--red);color:#fff;padding:14px 32px;border-radius:10px;font-weight:700;font-size:1rem;text-decoration:none}.btn-red:hover{background:#c41f31;text-decoration:none}
+.btn-ghost{display:inline-block;border:1px solid var(--border);color:var(--text);padding:12px 24px;border-radius:10px;font-weight:600;font-size:.9rem;text-decoration:none;margin-left:12px}
+footer{border-top:1px solid var(--border);padding:40px 5%;text-align:center;color:var(--muted);font-size:.82rem;margin-top:60px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:600px){.nav-links{display:none}.btn-ghost{margin:12px 0 0;display:block}}
+</style>
+<style id="pai-blog-mobile">@media(max-width:600px){.nav-links{display:flex!important;gap:14px!important;font-size:.85rem}.nav-cta{display:none}.nav-inner{gap:12px}}</style>
+<style>.faq{margin:36px 0}.faq details{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px;background:var(--panel)}.faq summary{cursor:pointer;font-weight:700;color:#fff}.faq details p{margin:10px 0 0}.key-points{border-left:3px solid var(--red);padding:4px 0 4px 18px;margin:24px 0}.key-points li{margin-bottom:6px}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid var(--border);padding:9px 11px;text-align:left}th{background:var(--panel)}</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">P<span>AI</span></a>
+    <div class="nav-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a></div>
+    <a href="/login.html?signup=1" class="nav-cta">Start free trial →</a>
+  </div>
+</nav>
+<div class="breadcrumb">
+  <a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>{{KEYWORD}}</span>
+</div>
+<article>
+  <header class="article-header">
+    <span class="article-keyword">{{KEYWORD}}</span>
+    <h1>{{TITLE}}</h1>
+    <div class="article-meta">
+      <span>By <strong>{{AUTHOR}}</strong></span><span>·</span><span>{{DATE_HUMAN}}</span><span>·</span><span>{{READ_MIN}} min read</span>
+    </div>
+  </header>
+  <div class="direct-answer">
+    <strong>The short answer:</strong> {{SHORT_ANSWER}}
+  </div>
+{{BODY}}
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Common questions</h2>
+{{FAQ_HTML}}
+  </section>
+  <div class="cta-block">
+    <h3>Try PAI free for 7 days</h3>
+    <p>{{CTA_LINE}}</p>
+    <a href="/login.html?signup=1" class="btn-red">Start your 7-day free trial →</a>
+    <a href="/#pricing" class="btn-ghost">See all plans</a>
+  </div>
+</article>
+<footer>
+  <p style="margin-bottom:8px"><a href="/">PAI</a> · <a href="/blog/">Blog</a> · <a href="/plant-hire-rates">Plant hire rates</a> · <a href="/muck-away-pricing">Muck away pricing</a> · <a href="/#pricing">Pricing</a></p>
+  <p>© {{YEAR}} PAI — Plant Advanced Intelligence. Plans from £29/month + VAT.</p>
+</footer>
+</body>
+</html>

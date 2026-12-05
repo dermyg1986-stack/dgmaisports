@@ -17,20 +17,9 @@ async function sb(path) {
   return r.json();
 }
 
-// Verify the caller is the signed-in admin (their Supabase token must resolve to the admin email)
+// Verify the caller is the admin (shared check in lib/admin-token.js)
 const AdminToken = require('./lib/admin-token');
-async function isAdmin(token) {
-  if (!token) return false;
-  if (AdminToken.checkSigned(token)) return true;
-  try {
-    const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${token}` },
-    });
-    if (!r.ok) return false;
-    const u = await r.json();
-    return (u.email || '').toLowerCase() === ADMIN_EMAIL;
-  } catch (e) { return false; }
-}
+const isAdmin = (token) => AdminToken.isAdmin(token);
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: cors, body: '' };

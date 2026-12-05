@@ -1,88 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
-  <!-- Homepage — highest priority -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.plantai.uk/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/ireland.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/ireland"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plantai.uk/"/>
   </url>
-
-  <!-- Ireland — euro pricing, en-IE -->
   <url>
-    <loc>https://www.plantai.uk/ireland.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://www.plantai.uk/ireland</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/ireland.html"/>
+    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/ireland"/>
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plantai.uk/"/>
   </url>
-
-  <!-- Plant hire software — highest-volume query, boosted -->
   <url>
     <loc>https://www.plantai.uk/plant-hire-software</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/plant-hire-software"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/plant-hire-software"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.plantai.uk/plant-hire-software"/>
   </url>
-
-
-  <!-- Quarry management software -->
   <url>
-    <loc>https://www.plantai.uk/quarry-management-software</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/quarry-management-software"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/quarry-management-software"/>
+    <loc>https://www.plantai.uk/plant-hire-rates</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
-
-  <!-- Demolition software -->
-  <url>
-    <loc>https://www.plantai.uk/demolition-software</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/demolition-software"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/demolition-software"/>
-  </url>
-
-  <!-- Muck away pricing -->
   <url>
     <loc>https://www.plantai.uk/muck-away-pricing</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/muck-away-pricing"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/muck-away-pricing"/>
   </url>
-
-  <!-- Crane hire software -->
   <url>
     <loc>https://www.plantai.uk/crane-hire-software</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/crane-hire-software"/>
-    <xhtml:link rel="alternate" hreflang="en-IE" href="https://www.plantai.uk/crane-hire-software"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
-  <!-- CIS plant hire -->
   <url>
-    <loc>https://www.plantai.uk/cis-plant-hire.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://www.plantai.uk/cis-plant-hire.html"/>
+    <loc>https://www.plantai.uk/quarry-management-software</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-
+  <url>
+    <loc>https://www.plantai.uk/demolition-software</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
