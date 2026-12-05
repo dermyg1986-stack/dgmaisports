@@ -5,3 +5,6 @@ node_modules/
 out/
 *.tsbuildinfo
 .netlify/
+
+# 16 MB full-site build of the SEO fixes
+seo/site-fixes/drillpitch-site-with-seo-fixes.zip

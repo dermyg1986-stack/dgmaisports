@@ -1,7 +1,6 @@
 # Netlify project for the DrillPitch SEO autopilot (functions only; drillpitch.com is a separate project).
 [build]
   publish = "public"
-  command = "node autopilot/scripts/bundle-context.mjs"
 
 [functions]
   directory = "netlify/functions"
