@@ -25,3 +25,7 @@ Status flow: `prospect → drafted → pitched → won → live` (or `no-reply` 
 
 Best results come from running it on your own machine (full web access), with the Ahrefs
 connector on a paid plan for link-gap and broken-link data.
+
+## Autopilot (coded)
+`seo/autopilot/run.mjs` runs everything above weekly via GitHub Actions, using Ahrefs and Claude.
+See `seo/autopilot-config.md` for setup.

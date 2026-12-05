@@ -7,32 +7,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { parseCsv, toCsv } from "../../autopilot/lib/csv.mjs";
 
 const TARGET_DOMAIN = process.env.TARGET_DOMAIN || "drillpitch.com";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const trackerPath = process.env.TRACKER || path.resolve(here, "..", "tracker.csv");
 const args = new Set(process.argv.slice(2));
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') q = false;
-      else field += c;
-    } else if (c === '"') q = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-    else if (c !== "\r") field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows.filter((r) => r.some((f) => f !== ""));
-}
-
-const toCsv = (rows) =>
-  rows.map((r) => r.map((f) => (/[",\n]/.test(f) ? `"${f.replace(/"/g, '""')}"` : f)).join(",")).join("\n") + "\n";
 
 function findLinks(html) {
   const out = [];
