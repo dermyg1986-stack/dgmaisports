@@ -149,9 +149,12 @@ exports.handler = async (event) => {
   }
 
   // Current model first, older ones as fallback. ANTHROPIC_MODEL env var overrides.
-  const MODELS = process.env.ANTHROPIC_MODEL
-    ? [process.env.ANTHROPIC_MODEL.trim()]
-    : ['claude-opus-4-8', 'claude-sonnet-4-6'];
+  // Speed first: everyday questions and quotes go to the fast model; file imports (long JSON) to Sonnet.
+  // ANTHROPIC_MODEL / ANTHROPIC_EXTRACT_MODEL env vars override (comma-separated fallbacks allowed).
+  const envList = v => (v || '').split(',').map(s => s.trim()).filter(Boolean);
+  const MODELS = extract
+    ? (envList(process.env.ANTHROPIC_EXTRACT_MODEL).length ? envList(process.env.ANTHROPIC_EXTRACT_MODEL) : ['claude-sonnet-5-5', 'claude-sonnet-4-6'])
+    : (envList(process.env.ANTHROPIC_MODEL).length ? envList(process.env.ANTHROPIC_MODEL) : ['claude-haiku-5-5', 'claude-haiku-4-5', 'claude-sonnet-4-6']);
 
   let response, data, lastErr = '';
 
@@ -168,7 +171,7 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         model,
-        max_tokens: extract ? 4000 : 1200,   // imports return long JSON lists
+        max_tokens: extract ? 8000 : 1500,   // imports return long JSON lists
         // System prompt cached with explicit cache_control — 1-hour TTL.
         // This means the large trade-knowledge system prompt is billed at ~10% token cost
         // for every message after the first in a session, instead of full price every time.

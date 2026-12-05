@@ -866,7 +866,7 @@ canvas { display: block; }
   if(!HGV && CAT!=='quarry') expenses.push({id:4,desc:'Haulier hired in: tippers and low loader plant moves',category:'Haulage',amount:CAT==='owner'?1450:6800,machine:'',date:day(-6)});
   var mm = spec.find(function(r){ return r[11]==='In for maintenance'; }) || spec[spec.length-1];
   var data = {
-    user:{company:'xxxxx', email:'demo@plantai.uk', plan:'professional', planStatus:'active', country:'GB', currency:'GBP', currencySymbol:'£', vatNumber:'GB000000000', address:{line1:'Demo yard', city:'', postcode:''}},
+    user:{company:'Demo Plant Hire Ltd', email:'demo@plantai.uk', plan:'professional', planStatus:'active', country:'GB', currency:'GBP', currencySymbol:'£', vatNumber:'GB000000000', address:{line1:'Demo yard', city:'', postcode:''}},
     machines:machines, rates:rates, costs:costs, MACHINE_EARNINGS:earnings, customers:customers, invoices:invoices, quotes:quotes, hires:hires, staff:staff,
     maintenance:[{id:1,machine:mm[0],make:mm[2],model:mm[3],type:'Repair',cost:Math.round(mm[4]*0.006),detail:'Hydraulic pump replaced, in workshop',date:day(-3),nextDue:day(4)},{id:2,machine:spec[1][0],make:spec[1][2],model:spec[1][3],type:'Service',cost:640,detail:'500-hour service',date:day(-40),nextDue:day(12)}],
     downtime:[{id:1,machine:mm[0],from:day(-3),to:day(4),reason:'Hydraulic pump failure',lost:Math.round(mm[5]*5)}],
