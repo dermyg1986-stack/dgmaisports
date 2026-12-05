@@ -1291,11 +1291,11 @@ img,video,iframe{max-width:100%}
     <div class="hero-media">
       <picture><source srcset="/assets/excavator-earthworks.webp" type="image/webp"><img src="/assets/excavator-earthworks.jpg" alt="Tracked excavator on a UK earthworks site" width="1000" height="666" fetchpriority="high" decoding="async" style="display:block;width:100%;height:auto"></picture>
       <div class="pl-card" aria-label="Example of the PAI machine profit and loss view">
-        <div class="pl-h"><span>This month · profit per machine</span><em>Example figures</em></div>
-        <div class="pl-r"><span>20t excavator</span><b class="g">+£3,140</b></div>
-        <div class="pl-r"><span>13t excavator</span><b class="g">+£1,820</b></div>
-        <div class="pl-r"><span>9t dumper</span><b class="a">+£240</b></div>
-        <div class="pl-r"><span>3t mini digger</span><b class="r">−£410</b></div>
+        <div class="pl-h"><span>This month · profit per machine</span><em>Example view</em></div>
+        <div class="pl-r"><span>20t excavator</span><b class="g">Making money</b></div>
+        <div class="pl-r"><span>13t excavator</span><b class="g">Making money</b></div>
+        <div class="pl-r"><span>9t dumper</span><b class="a">Only just paying</b></div>
+        <div class="pl-r"><span>3t mini digger</span><b class="r">Losing money</b></div>
         <div class="pl-f">Found it: one machine losing money — this month, not at year end.</div>
       </div>
       </div>
@@ -4438,6 +4438,7 @@ function paiInstallHelp(title, steps){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fold); else fold();
 })();
 </script>
+<script src="/pai-splash.js" defer></script>
 </body>
 </html>
 <!-- deploy 1793113048 -->

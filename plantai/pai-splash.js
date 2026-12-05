@@ -2,6 +2,11 @@
 (function() {
   'use strict';
 
+  // Not for crawlers, headless browsers or the in-app webview of search tools
+  try {
+    if (navigator.webdriver || /bot|crawl|spider|slurp|bingpreview|lighthouse|headless|google-inspectiontool|chrome-lighthouse|gptbot|claudebot|perplexity|facebookexternalhit/i.test(navigator.userAgent)) return;
+  } catch(e) {}
+
   // Only show once per session
   try {
     if (sessionStorage.getItem('pai_splash_v4')) return;

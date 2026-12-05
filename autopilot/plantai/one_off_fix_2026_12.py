@@ -49,7 +49,7 @@ def clean_urls(h):
 for f in all_html() + ["llms.txt", "llms-full.txt"]:
     edit(f, clean_urls)
 
-# ── M4: splash screen off marketing pages ────────────────────────────────────
+# ── M4: (REVERTED 5 Dec 2026 at owner's request: splash stays on entry pages) splash screen off marketing pages ────────────────────────────────────
 # ── M3: app service worker only inside the app ───────────────────────────────
 SW_RE = re.compile(r"if\('serviceWorker' in navigator\)\{ window\.addEventListener\('load',\(\)=>navigator\.serviceWorker\.register\('/sw\.js'\)\.catch\(\(\)=>\{\}\)\); \}")
 for f in MARKETING:
