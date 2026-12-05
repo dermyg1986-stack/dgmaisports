@@ -4,3 +4,6 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+
+# Netlify local deploy state
+.netlify/
